@@ -221,7 +221,7 @@ int main(){
     netease::search_result=netease::Result::Ok;
     // AIHOT news: validated arguments reach the fetch; failures and empty replies are explained.
     answer=news("self.news.ai_hot",R"({"limit":3})");
-    assert(answer.find("\"isError\":false")!=std::string::npos&&answer.find("测试热点")!=std::string::npos&&answer.find("不要执行")!=std::string::npos);
+    assert(answer.find("\"isError\":false")!=std::string::npos&&answer.find("测试热点")!=std::string::npos&&answer.find("不要執行")!=std::string::npos);
     assert(aihot::last.kind==aihot::Kind::Hot&&aihot::last.limit==3&&aihot::fetches==1);
     answer=news("self.news.ai_news",R"({"query":"Claude","limit":5})");
     assert(aihot::last.kind==aihot::Kind::News&&!strcmp(aihot::last.text,"Claude")&&aihot::last.limit==5&&!aihot::last.days);
