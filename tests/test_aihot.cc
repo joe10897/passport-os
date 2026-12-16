@@ -58,7 +58,7 @@ int main() {
         HotCollector hot{out, kMaxHot};
         const std::string s = run("hot_topics.json", hot);
         assert(out.entries == 10 && valid_utf8(s) && s.size() < kTextBytes);
-        assert(s.rfind("1. Google 发布 Omni 1.2 Flash，视频生成提至 15 秒（11 个信源，11-06 10:29）\n", 0) == 0);
+        assert(s.rfind("1. Google 发布 Omni 1.2 Flash，视频生成提至 15 秒（11 個來源，11-06 10:29）\n", 0) == 0);
         assert(s.find("\n10. ") != std::string::npos);
     }
     {
@@ -95,13 +95,13 @@ int main() {
         DailyCollector daily{out};
         const std::string s = run("daily.json", daily);
         assert(valid_utf8(s) && s.size() < kTextBytes);
-        assert(s.rfind("AIHOT 日报 2026-11-07\n头条：Bloomberg：OpenAI 完成 110 亿美元融资首批到账，估值达 1.25 万亿美元\n", 0) == 0);
+        assert(s.rfind("AIHOT 日報 2026-11-07\n頭條：Bloomberg：OpenAI 完成 110 亿美元融资首批到账，估值达 1.25 万亿美元\n", 0) == 0);
         assert(s.find("【模型发布/更新】百度发布 ERNIE-5.5-Flash-Base") != std::string::npos);
-        assert(s.find("【快讯】Artificial Analysis 实测 GPT Image 2.6") != std::string::npos);
+        assert(s.find("【快訊】Artificial Analysis 实测 GPT Image 2.6") != std::string::npos);
         // At most three per section and three flashes; no line repeated from a split string.
         size_t flashes = 0;
-        for (size_t at = 0; (at = s.find("【快讯】", at)) != std::string::npos; ++at) ++flashes;
-        assert(flashes == 3 && s.find("头条：", s.find("头条：") + 1) == std::string::npos);
+        for (size_t at = 0; (at = s.find("【快訊】", at)) != std::string::npos; ++at) ++flashes;
+        assert(flashes == 3 && s.find("頭條：", s.find("頭條：") + 1) == std::string::npos);
     }
     std::puts("AIHOT: hot topics, news/search, daily, Beijing time, UTF-8 clipping, whole-line budget PASS");
 }

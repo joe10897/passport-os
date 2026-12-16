@@ -121,6 +121,7 @@ rc.58：手机电脑语音输入改为复制本项目 GitHub 教程链接；Muse
 
 ## 验证状态
 
+- 2026-12-11 装置端台湾繁体中文转换（子方案 A，仅改固件与对应主机测试断言，`companion/` 桌面端未改）：UI 与配网页（`zh-TW`）改为台湾惯用语，保留简体城市目录/`cities.json`、`netease_catalog.h`、`podcast_catalog.cc` 搜索词、`radio_catalog.cc` 省市匹配、MCP 键名及 NVS 键不变；`buddy_16_chat_symbols.txt` 保持 1,173 字以 1 对 1 替换方式保留全部 `buddy_16_symbols.txt`、`buddy_16_name_symbols.txt`、`city_symbols.txt` 字形，改用 `SourceHanSansTC-Normal.otf` + `SourceHanSansSC-Normal.otf`（ASCII/标点/简体回退）重建三套字型：`buddy_font_16.c` 维持 `5,887` 字形（表+点阵 `230,928 → 235,417 B`，`+4,489 B`），`ui_font_20.c` `566 → 441` 字形（`47,887 → 38,756 B`，`-9,131 B`），`pomodoro_font_20.c` `5` 字形（`467 → 510 B`，`+43 B`），三套字型合计净节省 `4,599 B`（`phone_setup.html` gzip 预估 `+188 B`）。本地 Windows 验证状态见下方运行记录（尚未在本机运行 ESP-IDF 构建与实机烧录）。
 - 2026-11-08 原项目完整主机回归及 ESP-IDF 构建通过；本次整理不修改运行源码。
 - 新目录完整主机回归、仓库检查、源码复制哈希比对与源码打包 dry-run 全部通过。2026-11-08 rc.57 已从新目录完成发布配置全量构建、合并镜像、分区和 SRAM 验证；首块堆 74,512 B，门槛 73,728 B。
 - 此前 rc.56 COM3 设备冷启动、首页与小智各一次 60 秒熄屏/串口诊断/模拟按键唤醒/堆完整性通过，返回首页。
@@ -139,6 +140,8 @@ rc.58：手机电脑语音输入改为复制本项目 GitHub 教程链接；Muse
 - 2026-11-10 小智长文本修正（已烧录）：按实际换行高度判断，用户与小智文字合计超过两行时自动展开为八行阅读区，顶部小表情保留；移除顶部渐隐遮罩，行间距和消息间距统一为 4 px，溢出时按完整行跟随最新文本，避免半行被截断。清空对话后复位，空回复不占行。实际 LVGL 和 buddy_font_16 布局检查覆盖两/三行边界、中文与中英混排、连续追加、长短切换及状态切换；完整主机回归、发布配置构建、布局与 SRAM 检查通过（应用 4,065,984 字节，首块堆 78,784 B）。发布配置 SHA256 cd949c3918451f447f0acd023c67c22f3b21ef6a4624e70f9ebec2181c2e5bfa，版本仍为 0.2.0-rc.58；COM3 已先整片备份、仅更新应用分区，8 MiB 读回应用区一致且每个非应用区字节全部保留，重启完成、heap_ok=1。日志与私密备份在忽略的 output/20261110-xiaozhi-text/；真机长文本观感待用户确认，irmware/ 未替换，未公开发布。
 
 ## 当前待办
+
+2026-12-11：装置端台湾繁体中文转换待完成 ESP-IDF 5.5.3 `bash build.sh release`、`verify_firmware.py` 布局/SRAM 检查、Linux/ASan 环境 `bash tools/test-host.sh`、Playwright `tests/test_phone_setup_browser.py` 与 COM3 实机视觉/功能验收；`companion/` 桌面端繁体中文化视需要另行推进。
 
 2026-11-25：① 排查「息屏时切换应用后整机卡死」（复现方法与证据见上方渲染性能条目及 `output/perf-opt/stress*.log`）；② 进一步提速可考虑 flash 改 QIO（芯片为 XMC 内置 8 MB，`0x20/0x4017`），可能显著减少 XIP 取指等待。但这要改二级 bootloader 并整片烧录，超出「只更新应用分区」的维护约定，须用户明确决定并先做实机验证。
 

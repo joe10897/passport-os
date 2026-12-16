@@ -60,33 +60,33 @@ def portal(browser, *, saved=False, offline=False, width=375):
 def daily_edit(browser):
     with portal(browser, saved=True, offline=True, width=320) as (page, data):
         button = page.get_by_role('button')
-        expect(page.locator('#loadStatus')).to_contain_text('设备热点')
+        expect(page.locator('#loadStatus')).to_contain_text('裝置熱點')
         expect(page.locator('#title2')).to_be_hidden()
         data['offline'] = False
-        button.get_by_text('重新读取').click()
+        button.get_by_text('重新讀取').click()
         expect(page.locator('#title2')).to_be_visible()
-        expect(page.locator('#connectionSummary')).to_contain_text('已保存的 Wi-Fi')
+        expect(page.locator('#connectionSummary')).to_contain_text('已儲存的 Wi-Fi')
         assert '/api/networks' not in data['reads'] and not data['writes']
         page.get_by_label('名字').fill('姓名草稿')
-        button.get_by_text('Wi-Fi 设置').click()
+        button.get_by_text('Wi-Fi 設定').click()
         expect(page.locator('#scanStatus')).to_contain_text('已找到')
-        button.get_by_text('找不到网络？手动输入').click()
-        page.get_by_label('网络名称').fill('未提交的网络')
-        button.get_by_text('返回个人资料').click()
+        button.get_by_text('找不到網路？手動輸入').click()
+        page.get_by_label('網路名稱').fill('未提交的网络')
+        button.get_by_text('返回個人資料').click()
         expect(page.get_by_label('名字')).to_have_value('姓名草稿')
         assert not data['writes']
         data['drop'] = '/api/profile'
-        button.get_by_text('保存并完成').click()
-        expect(page.locator('#saveStatus')).to_contain_text('设备热点')
+        button.get_by_text('儲存並完成').click()
+        expect(page.locator('#saveStatus')).to_contain_text('裝置熱點')
         expect(page.locator('#save')).to_be_enabled()
         assert '/api/finish' not in data['writes']
         data['drop'] = '/api/finish'
-        button.get_by_text('保存并完成').click()
-        expect(page.locator('#saveStatus')).to_contain_text('未收到完成确认')
+        button.get_by_text('儲存並完成').click()
+        expect(page.locator('#saveStatus')).to_contain_text('未收到完成確認')
         expect(page.locator('#title3')).to_be_hidden()
         expect(page.get_by_label('名字')).to_have_value('姓名草稿')
         data['drop'] = None
-        button.get_by_text('保存并完成').click()
+        button.get_by_text('儲存並完成').click()
         expect(page.locator('#doneName')).to_have_text('姓名草稿')
         assert '/api/connect' not in data['writes']
         print('320px saved network: offline load/retry, direct profile, cancel network edit, retained draft, lost save/finish replies, retry: PASS')
@@ -96,26 +96,26 @@ def first_connection(browser):
     with portal(browser) as (page, data):
         expect(page.locator('#title1')).to_be_visible()
         expect(page.locator('#keepSaved')).to_be_hidden()
-        page.get_by_label('网络', exact=True).select_option(SSID)
+        page.get_by_label('網路', exact=True).select_option(SSID)
         page.locator('#password').fill('fixture-password')
         # A dropped connect POST leaves the device idle. A positive idle read can unlock Retry.
         data['drop'] = '/api/connect'
         page.locator('#connect').click()
-        expect(page.locator('#networkStatus')).to_contain_text('设备尚未开始连接')
+        expect(page.locator('#networkStatus')).to_contain_text('裝置尚未開始連線')
         data.update(drop=None, state='failed')
         page.locator('#connect').click()
-        expect(page.locator('#networkStatus')).to_contain_text('检查密码')
+        expect(page.locator('#networkStatus')).to_contain_text('檢查密碼')
         expect(page.locator('#password')).to_have_value('fixture-password')
         data['state'] = 'connected'
         page.locator('#connect').click()
-        expect(page.locator('#connectionSummary')).to_have_text('已连接 ' + SSID)
-        page.get_by_label('签名').fill('待保存')
+        expect(page.locator('#connectionSummary')).to_have_text('已連線 ' + SSID)
+        page.get_by_label('簽名').fill('待保存')
         page.locator('#back').click()
-        expect(page.locator('#networkStatus')).to_have_text('已连接 ' + SSID)
+        expect(page.locator('#networkStatus')).to_have_text('已連線 ' + SSID)
         expect(page.locator('#password')).to_have_value('')
         writes = list(data['writes'])
-        page.get_by_role('button', name='返回个人资料').click()
-        expect(page.get_by_label('签名')).to_have_value('待保存')
+        page.get_by_role('button', name='返回個人資料').click()
+        expect(page.get_by_label('簽名')).to_have_value('待保存')
         assert data['writes'] == writes
         page.locator('#save').click()
         expect(page.locator('#title3')).to_be_visible()

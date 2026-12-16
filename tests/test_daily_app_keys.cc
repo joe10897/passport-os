@@ -183,12 +183,12 @@ static void test_reminders() {
     reminders::initialize();
     fail_next_array = true;  // reminder rows have a nothrow allocation; an empty database is a different screen
     app.start();
-    see("请退出后重试");
+    see("請離開後重試");
     press(app, BSP_BTN_OK);
     assert(!fail_next_array && !switches && !app.on_back());
     stop(app);
     app.start();
-    see("确定打开小智");
+    see("確定開啟小智");
     press(app, BSP_BTN_DOWN);
     assert(!switches);
     press(app, BSP_BTN_OK);
@@ -199,35 +199,35 @@ static void test_reminders() {
     assert(reminders::create("喝水", due, &id, &err));
     tick();
     press(app, BSP_BTN_OK);
-    see("确定标记完成 · 下键删除");
+    see("確定標記完成 · 下鍵刪除");
     press(app, BSP_BTN_DOWN);
     press(app, BSP_BTN_UP);
-    see("确定标记完成 · 下键删除");
+    see("確定標記完成 · 下鍵刪除");
     press(app, BSP_BTN_OK);
     auto revision = reminders::revision();
     press(app, BSP_BTN_OK);
-    see("确定返回列表 · 下键删除");
+    see("確定返回列表 · 下鍵刪除");
     fail_write = true;
     press(app, BSP_BTN_OK);
     see("全部提醒");
     assert(reminders::revision() == revision);
     press(app, BSP_BTN_OK);
     press(app, BSP_BTN_DOWN);
-    see("确定删除 · 上键取消");
+    see("確定刪除 · 上鍵取消");
     press(app, BSP_BTN_OK);
-    see("保存失败，请重试");
-    see("确定删除 · 上键取消");
+    see("儲存失敗，請重試");
+    see("確定刪除 · 上鍵取消");
     press(app, BSP_BTN_UP);
-    see("确定返回列表 · 下键删除");
-    assert(!find_label(lv_screen_active(), "保存失败，请重试"));
+    see("確定返回列表 · 下鍵刪除");
+    assert(!find_label(lv_screen_active(), "儲存失敗，請重試"));
     fail_write = false;
     press(app, BSP_BTN_DOWN);
     assert(app.on_back());
     press(app, BSP_BTN_OK);
-    see("确定返回列表 · 下键删除");
+    see("確定返回列表 · 下鍵刪除");
     press(app, BSP_BTN_DOWN);
     press(app, BSP_BTN_OK);
-    see("还没有提醒");
+    see("還沒有提醒");
     assert(!app.on_back());
 
     reminders::RepeatRule rule{};
@@ -235,17 +235,17 @@ static void test_reminders() {
     assert(reminders::create_repeating("散步", due, rule, &id, &err));
     tick();
     press(app, BSP_BTN_OK);
-    see("确定完成本次 · 下键删除");
+    see("確定完成本次 · 下鍵刪除");
     // Another client advances the occurrence before the next screen refresh.
     assert(reminders::change(id, false, 0, &err));
     revision = reminders::revision();
     press(app, BSP_BTN_OK);
     assert(reminders::revision() == revision);
     press(app, BSP_BTN_DOWN);
-    see("删除整个重复提醒？");
+    see("刪除整個重複提醒？");
     assert(reminders::change(id, false, 0, &err));
     tick();
-    see("确定完成本次 · 下键删除");
+    see("確定完成本次 · 下鍵刪除");
     press(app, BSP_BTN_OK);
     reminders::Record r{};
     assert(reminders::get(id, &r) && r.status == reminders::Status::Pending && r.due == due + 3*86400);
@@ -270,7 +270,7 @@ static void test_lists() {
     see("米");
     press(app, BSP_BTN_OK);  // mark, then reopen to undo on the same row
     press(app, BSP_BTN_OK);
-    see("确定改为待完成 · 下键删除");
+    see("確定改為待完成 · 下鍵刪除");
     press(app, BSP_BTN_OK);
     assert(app.on_back());
     see("2 / 2");              // returning to catalog keeps '工作'
@@ -278,9 +278,9 @@ static void test_lists() {
     see("工作");
     press(app, BSP_BTN_OK);
     press(app, BSP_BTN_DOWN);
-    see("确定删除 · 上键取消");
+    see("確定刪除 · 上鍵取消");
     press(app, BSP_BTN_UP);
-    see("确定标记完成 · 下键删除");
+    see("確定標記完成 · 下鍵刪除");
     press(app, BSP_BTN_DOWN);
     lists::List list{};
     assert(lists::read(work, &list, &err));
@@ -288,14 +288,14 @@ static void test_lists() {
     tick();  // the open list disappears during delete confirmation
     press(app, BSP_BTN_OK);
     press(app, BSP_BTN_OK);
-    see("确定标记完成 · 下键删除");
+    see("確定標記完成 · 下鍵刪除");
     press(app, BSP_BTN_OK);
     assert(lists::read(home, &list, &err) && list.count == 2 && list.items[0].done);
     press(app, BSP_BTN_OK);
     press(app, BSP_BTN_DOWN);
     assert(app.on_back());
     press(app, BSP_BTN_OK);
-    see("确定改为待完成 · 下键删除");
+    see("確定改為待完成 · 下鍵刪除");
     press(app, BSP_BTN_DOWN);
     press(app, BSP_BTN_OK);
     assert(lists::read(home, &list, &err) && list.count == 1 && !std::strcmp(list.items[0].text, "米"));
@@ -313,7 +313,7 @@ static void test_media(const passport_app_t &app) {
     catalog_ok = false;
     press(app, BSP_BTN_OK);
     finish_request();
-    see(book ? "书目获取失败，按确定重试" : "节目获取失败，按确定重试");
+    see(book ? "書目取得失敗，按確定重試" : "節目取得失敗，按確定重試");
     catalog_ok = true;
     press(app, BSP_BTN_OK);
     finish_request();
@@ -321,7 +321,7 @@ static void test_media(const passport_app_t &app) {
     catalog_ok = false;
     press(app, BSP_BTN_UP, BTN_EVT_LONG);
     finish_request();
-    see("刷新失败 · 长按上键重试");
+    see("更新失敗 · 長按上鍵重試");
     press(app, BSP_BTN_UP, BTN_EVT_LONG);
     finish_request();
     assert(discoveries == 4 && requested_pages.empty());
@@ -329,7 +329,7 @@ static void test_media(const passport_app_t &app) {
     page_ok = false;
     finish_request();
     assert(requested_album == 11);
-    see(book ? "章节获取失败，按确定重试" : "列表获取失败，按确定重试");
+    see(book ? "章節取得失敗，按確定重試" : "列表取得失敗，按確定重試");
     page_ok = true;
     press(app, BSP_BTN_OK);
     finish_request();
@@ -340,7 +340,7 @@ static void test_media(const passport_app_t &app) {
     press(app, BSP_BTN_DOWN, BTN_EVT_LONG);
     press(app, BSP_BTN_OK);     // queued request consumes no playback action
     finish_request();
-    see("翻页失败 · 长按下键重试");
+    see("翻頁失敗 · 長按下鍵重試");
     assert(!plays && requested_pages.back() == 2);
     page_ok = true;
     press(app, BSP_BTN_DOWN, BTN_EVT_LONG);
@@ -351,12 +351,12 @@ static void test_media(const passport_app_t &app) {
     page_ok = false;
     press(app, BSP_BTN_UP, BTN_EVT_LONG);
     finish_request();
-    see("翻页失败 · 长按上键重试");
+    see("翻頁失敗 · 長按上鍵重試");
     press(app, BSP_BTN_UP, BTN_EVT_LONG);
     finish_request();
     assert((requested_pages == std::vector<unsigned>{1, 1, 2, 2, 1, 1}));
     press(app, BSP_BTN_DOWN);   // navigating deliberately dismisses the old error
-    assert(!find_label(lv_screen_active(), "翻页失败 · 长按上键重试"));
+    assert(!find_label(lv_screen_active(), "翻頁失敗 · 長按上鍵重試"));
     press(app, BSP_BTN_OK);
     assert(playing && played_url == "track-5" && plays == 1);
     press(app, BSP_BTN_UP);

@@ -56,9 +56,9 @@ const char *repeat_name(uint8_t days) {
     if(!days)return "一次";
     if(days==127)return "每天";
     if(days==31)return "工作日";
-    const char *names[]={"每周一","每周二","每周三","每周四","每周五","每周六","每周日"};
+    const char *names[]={"每週一","每週二","每週三","每週四","每週五","每週六","每週日"};
     for(unsigned i=0;i<7;++i)if(days==(1u<<i))return names[i];
-    return "重复";
+    return "重複";
 }
 bool parse_local(const char *s, int offset, int64_t *utc) {
     if (!s || !utc || offset < -43200 || offset > 50400) return false;
@@ -83,6 +83,6 @@ void format_local(int64_t utc,int offset,char *out,size_t cap) {
     std::strftime(out,cap,"%Y-%m-%d %H:%M:%S",&value);
 }
 const char *status_text(Status s) {
-    return s==Status::Pending?"待提醒":s==Status::Done?"已完成":"已错过";
+    return s==Status::Pending?"待提醒":s==Status::Done?"已完成":"已錯過";
 }
 }

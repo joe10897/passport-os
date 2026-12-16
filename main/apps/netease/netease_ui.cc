@@ -153,7 +153,7 @@ void snapshot(Model &m, Snapshot &v, uint32_t now) {
         v.elapsed = player_elapsed_ms();
         if (m.volume_notice && static_cast<int32_t>(now - m.volume_until_ms) > 0) m.volume_notice = false;
         if (m.volume_notice) std::snprintf(v.status, sizeof(v.status), "音量 %u%%", unsigned(bsp_audio_get_master_volume()));
-        else std::snprintf(v.status, sizeof(v.status), "%s", m.session ? (player_buffering() ? "缓冲中" : "播放中") : m.paused ? "已暂停" : "准备中");
+        else std::snprintf(v.status, sizeof(v.status), "%s", m.session ? (player_buffering() ? "緩衝中" : "播放中") : m.paused ? "已暫停" : "準備中");
         std::snprintf(v.note, sizeof(v.note), "%s", m.player_note);
         if (m.lyrics_ready && s_lyrics->count()) {
             const int cur = s_lyrics->line_at(v.elapsed + 300);
@@ -172,7 +172,7 @@ void snapshot(Model &m, Snapshot &v, uint32_t now) {
                 s_lyrics->text(next, v.lyrics[2], sizeof(v.lyrics[2]));
                 if (v.lyrics[2][0]) break;
             }
-        } else if (m.lyrics_ready) std::snprintf(v.lyrics[1], sizeof(v.lyrics[1]), "纯音乐或暂无歌词");
+        } else if (m.lyrics_ready) std::snprintf(v.lyrics[1], sizeof(v.lyrics[1]), "純音樂或暫無歌詞");
         return;
     }
     if (m.page_id == Page::Login) {
@@ -182,7 +182,7 @@ void snapshot(Model &m, Snapshot &v, uint32_t now) {
     }
     if (m.page_id == Page::Message) {
         std::snprintf(v.content, sizeof(v.content), "%s", m.message);
-        std::snprintf(v.foot, sizeof(v.foot), "%s", m.can_retry ? "确定重试" : m.list_count ? "确定返回歌单" : "");
+        std::snprintf(v.foot, sizeof(v.foot), "%s", m.can_retry ? "確定重試" : m.list_count ? "確定返回歌單" : "");
         return;
     }
     const bool home = m.page_id == Page::Lists;
@@ -191,15 +191,15 @@ void snapshot(Model &m, Snapshot &v, uint32_t now) {
     const size_t first = total <= kVisibleRows ? 0 : std::min(selected > 2 ? selected - 2 : size_t(0), total - kVisibleRows);
     v.row_count = static_cast<uint8_t>(std::min(kVisibleRows, total));
     v.selected = static_cast<uint8_t>(selected - first);
-    if (home) std::snprintf(v.subtitle, sizeof(v.subtitle), "音乐首页 · %s", m.logged_in ? m.nickname : "未登录");
+    if (home) std::snprintf(v.subtitle, sizeof(v.subtitle), "音樂首頁 · %s", m.logged_in ? m.nickname : "未登入");
     else std::snprintf(v.subtitle, sizeof(v.subtitle), "%s %u/%u", m.open_list >= 0 ? m.lists[m.open_list].name : "", unsigned(m.track_selected), unsigned(m.track_count));
     for (size_t r = 0; r < v.row_count; ++r) {
         const size_t index = first + r;
         if (home) {
             if (index < m.list_count) std::snprintf(v.rows[r], sizeof(v.rows[r]), "%s%s", m.lists[index].name,
-                !m.logged_in && m.lists[index].kind != PlaylistKind::Playlist ? " · 登录" : "");
-            else std::snprintf(v.rows[r], sizeof(v.rows[r]), "%s", m.logged_in ? "退出登录" : "扫码登录");
-        } else if (!index) std::snprintf(v.rows[r], sizeof(v.rows[r]), "返回歌单");
+                !m.logged_in && m.lists[index].kind != PlaylistKind::Playlist ? " · 登入" : "");
+            else std::snprintf(v.rows[r], sizeof(v.rows[r]), "%s", m.logged_in ? "登出" : "掃碼登入");
+        } else if (!index) std::snprintf(v.rows[r], sizeof(v.rows[r]), "返回歌單");
         else {
             const size_t song = index - 1;
             if (int(song) == m.now_index) v.playing = static_cast<int8_t>(r);
@@ -219,7 +219,7 @@ void clock_text(char *out, size_t n, uint32_t ms) {
 }
 
 void render_player(const Snapshot &v) {
-    shown_text(s_title, v.song.name[0] ? v.song.name : "正在准备", 8);
+    shown_text(s_title, v.song.name[0] ? v.song.name : "正在準備", 8);
     shown_text(s_artist, v.song.artist, 9);
     char a[12], b[12], line[32];
     clock_text(a, sizeof(a), v.elapsed);
@@ -233,7 +233,7 @@ void render_player(const Snapshot &v) {
     for (int i = 0; i < 3; ++i) shown_text(s_lyric[i], v.lyrics[i], 10 + i);
     if (v.note[0]) lv_obj_add_flag(s_lyric[2], LV_OBJ_FLAG_HIDDEN);
     else lv_obj_remove_flag(s_lyric[2], LV_OBJ_FLAG_HIDDEN);
-    footer("上下切歌 · 确定暂停/继续", "长按 上下音量 确定返回");
+    footer("上下切歌 · 確定暫停/繼續", "長按 上下音量 確定返回");
 }
 
 void draw_meter(lv_event_t *event) {
@@ -288,7 +288,7 @@ void render_login(const Snapshot &v) {
         if (lv_qrcode_update(s_qr, v.content, std::strlen(v.content)) == LV_RESULT_OK) s_qr_hash = hash;
     }
     ui_pixel_label_set_text(s_login_status, v.status);
-    footer("确定跳过，先听排行榜", "长按确定返回");
+    footer("確定略過，先聽排行榜", "長按確定返回");
 }
 
 void drop_qr() {
@@ -323,15 +323,15 @@ void render() {
     switch (v.page) {
     case Page::Message:
         ui_pixel_label_set_text(s_message, v.content);
-        footer(v.foot, "长按确定返回");
+        footer(v.foot, "長按確定返回");
         break;
     case Page::Login: render_login(v); break;
     case Page::Lists:
     case Page::Tracks:
         shown_text(s_sub, v.subtitle, 7);
         render_rows(v);
-        if (v.page == Page::Lists) footer("上下选择 · 确定打开", "长按确定退出音乐");
-        else footer("确定播放 · 长按下键翻页", "长按确定返回音乐首页");
+        if (v.page == Page::Lists) footer("上下選擇 · 確定開啟", "長按確定離開音樂");
+        else footer("確定播放 · 長按下鍵翻頁", "長按確定返回音樂首頁");
         break;
     case Page::Player: render_player(v); break;
     }
@@ -352,7 +352,7 @@ void build_common(const char *title) {
     lv_obj_t *name = ui_pixel_label(top, title, &buddy_font_16, UI_TEXT);
     lv_obj_align(name, LV_ALIGN_LEFT_MID, 42, 0);
     s_battery = ui_pixel_battery_create(top, UI_STATUS_BATTERY_X, 6, UI_TEXT, &lv_font_montserrat_14);
-    s_footer[0] = ui_pixel_footer(s_screen, "", "长按确定返回", &buddy_font_16);
+    s_footer[0] = ui_pixel_footer(s_screen, "", "長按確定返回", &buddy_font_16);
     s_footer[1] = lv_obj_get_child(s_screen, lv_obj_get_index(s_footer[0]) + 1);
     s_status_at = 0;
 }
@@ -362,7 +362,7 @@ void build_common(const char *title) {
 void ui_create(const Lyrics *lyrics) {
     if (!bsp_lvgl_lock(1000)) return;
     s_lyrics = lyrics;
-    build_common("音乐");
+    build_common("音樂");
 
     s_list_group = group(s_screen);
     s_sub = text(s_list_group, 12, 32, 216, 20, UI_TEXT_DIM, LV_TEXT_ALIGN_LEFT);
@@ -382,10 +382,10 @@ void ui_create(const Lyrics *lyrics) {
 
     s_login_group = group(s_screen);
     s_login_hint = text(s_login_group, 12, 182, 216, 20, UI_TEXT, LV_TEXT_ALIGN_CENTER);
-    lv_label_set_text(s_login_hint, "用网易云音乐 App 扫码登录");
+    lv_label_set_text(s_login_hint, "用網易雲音樂 App 掃碼登入");
     s_login_status = text(s_login_group, 12, 206, 216, 20, UI_ACCENT, LV_TEXT_ALIGN_CENTER);
     lv_obj_t *privacy = text(s_login_group, 12, 236, 216, 20, UI_TEXT_DIM, LV_TEXT_ALIGN_CENTER);
-    lv_label_set_text(privacy, "登录信息只保存在本机");
+    lv_label_set_text(privacy, "登入資訊僅儲存在本機");
 
     s_player_group = group(s_screen);
     s_title = text(s_player_group, 12, 38, 216, 22, UI_ACCENT, LV_TEXT_ALIGN_CENTER);
@@ -421,7 +421,7 @@ void ui_create(const Lyrics *lyrics) {
 void ui_show_unavailable(const char *message) {
     if (!bsp_lvgl_lock(1000)) return;
     if (!s_screen) {
-        build_common("音乐");
+        build_common("音樂");
         lv_obj_t *l = ui_pixel_label(s_screen, message, &buddy_font_16, UI_TEXT);
         lv_obj_set_pos(l, 12, 140);
         lv_obj_set_size(l, 216, 44);

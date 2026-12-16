@@ -137,11 +137,11 @@ int main(){
     const char *toggle="self.application.set_enabled";
     auto disable=R"({"app":"sound_jump","enabled":false})";
     assert(invoke(toggle,disable).find("\"isError\":false")!=std::string::npos && disabled_mask);
-    assert(invoke("self.application.open",R"({"app":"sound_jump"})").find("已禁用")!=std::string::npos);
+    assert(invoke("self.application.open",R"({"app":"sound_jump"})").find("已停用")!=std::string::npos);
     for(auto invalid:{R"({"app":"sound_jump","enabled":"true"})", R"({"app":"sound_jump"})", R"({"app":"settings","enabled":false})", R"({"app":"xiaozhi","enabled":false})"})
         assert(invoke(toggle,invalid).find("\"isError\":true")!=std::string::npos);
     auto enable=R"({"app":"sound_jump","enabled":true})";
-    fail_write=true;assert(invoke(toggle,enable).find("保存失败")!=std::string::npos && disabled_mask);fail_write=false;
+    fail_write=true;assert(invoke(toggle,enable).find("儲存失敗")!=std::string::npos && disabled_mask);fail_write=false;
     assert(invoke(toggle,enable).find("\"isError\":false")!=std::string::npos && !disabled_mask && !switches);
     // Prepare only: even a valid open cannot retire its controller before ACK.
     answer=invoke("self.application.open",R"({"app":"music"})",42);

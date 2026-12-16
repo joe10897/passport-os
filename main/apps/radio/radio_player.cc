@@ -323,7 +323,7 @@ StreamResult stream_station(std::size_t station, uint32_t generation) {
         ESP_LOGE(kTag, "Station %u has no stream URL", static_cast<unsigned>(station));
         return StreamResult::Failed;
     }
-    report_playback(RadioPlaybackState::Connecting, "正在连接电台");
+    report_playback(RadioPlaybackState::Connecting, "正在連線電台");
 
     struct Request { uint32_t generation; std::size_t station; std::atomic<bool> stop{false}; } request{generation, station};
     // Use the unused auxiliary tail rather than fragment AAC's large heap block.
@@ -407,7 +407,7 @@ StreamResult stream_station(std::size_t station, uint32_t generation) {
             (unsigned)source.icy_interval(),
             (unsigned)esp_get_free_heap_size());
 
-        report_playback(RadioPlaybackState::Buffering, "正在缓冲");
+        report_playback(RadioPlaybackState::Buffering, "正在緩衝");
         bool decode_failed = false;
         bool format_ready = false;
         bool showing_playing = false;
@@ -448,7 +448,7 @@ StreamResult stream_station(std::size_t station, uint32_t generation) {
                 if (s_finite_stream) clear_episode_levels();
                 ++refills;
                 showing_playing = false;
-                report_playback(RadioPlaybackState::Buffering, "正在缓冲");
+                report_playback(RadioPlaybackState::Buffering, "正在緩衝");
                 continue;
             }
 
@@ -601,7 +601,7 @@ void player_task(void *) {
     while (!s_shutdown_requested.load(std::memory_order_acquire)) {
         if (!s_network_connected.load(std::memory_order_acquire)) {
             if (!reported_no_network) {
-                report_playback(RadioPlaybackState::Stopped, "等待网络");
+                report_playback(RadioPlaybackState::Stopped, "等待網路");
                 reported_no_network = true;
             }
             vTaskDelay(pdMS_TO_TICKS(100));
@@ -611,7 +611,7 @@ void player_task(void *) {
 
         if (!s_wanted_playing.load(std::memory_order_acquire)) {
             if (!reported_paused && !s_finite_stream) {
-                report_playback(RadioPlaybackState::Stopped, "已暂停");
+                report_playback(RadioPlaybackState::Stopped, "已暫停");
                 reported_paused = true;
             }
             vTaskDelay(pdMS_TO_TICKS(100));
@@ -646,7 +646,7 @@ void player_task(void *) {
             ESP_LOGW(kTag, "Radio paused for memory; retrying station %u later",
                      static_cast<unsigned>(station));
             report_playback(RadioPlaybackState::Reconnecting,
-                                  "内存不足，稍后重试");
+                                  "記憶體不足，稍後重試");
             for (unsigned i = 0; i < 100 && request_still_current(generation, station); ++i) {
                 vTaskDelay(pdMS_TO_TICKS(100));
             }
@@ -659,7 +659,7 @@ void player_task(void *) {
             failed_attempts = 0;
             auto_skips = 0;
             report_playback(RadioPlaybackState::Reconnecting,
-                                  "信号中断，正在重连");
+                                  "訊號中斷，正在重連");
             for (unsigned i = 0; i < 6 && request_still_current(generation, station); ++i) {
                 vTaskDelay(pdMS_TO_TICKS(100));
             }
@@ -674,7 +674,7 @@ void player_task(void *) {
             ESP_LOGW(kTag, "Station %u unreachable, skipping to the next one",
                      static_cast<unsigned>(station));
             report_playback(RadioPlaybackState::Error,
-                                  "电台无法播放 已换台");
+                                  "電台無法播放 已換台");
             for (unsigned i = 0; i < 12 && !s_shutdown_requested.load(); ++i) {
                 vTaskDelay(pdMS_TO_TICKS(100));
             }
@@ -688,7 +688,7 @@ void player_task(void *) {
         // Still retrying on its own: show progress, not a dead end.
         const bool network_suspect = auto_skips >= kMaxAutoSkips;
         report_playback(RadioPlaybackState::Reconnecting,
-                              network_suspect ? "网络无法访问电台，重试中" : "连接失败，正在重试");
+                              network_suspect ? "網路無法存取電台，重試中" : "連線失敗，正在重試");
         for (unsigned i = 0; i < (network_suspect ? 60u : 25u) && request_still_current(generation, station); ++i) {
             vTaskDelay(pdMS_TO_TICKS(100));
         }
@@ -874,7 +874,7 @@ void radio_player_set_playing(bool playing) {
     s_wanted_playing.store(playing, std::memory_order_release);
     if (!playing) {
         if (s_finite_stream) clear_episode_levels();
-        report_playback(RadioPlaybackState::Stopped, "已暂停");
+        report_playback(RadioPlaybackState::Stopped, "已暫停");
     }
 }
 
@@ -907,7 +907,7 @@ void radio_player_set_station(std::size_t index) {
     save_station_name(chosen.name);
     radio_ui_set_station(index, radio_player_station_count(), radio_player_station(index));
     if (radio_player_is_playing()) {
-        report_playback(RadioPlaybackState::Connecting, "正在切换电台");
+        report_playback(RadioPlaybackState::Connecting, "正在切換電台");
     }
 }
 

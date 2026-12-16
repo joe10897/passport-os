@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f4f4f0">
-<title>AI 护照 · 手机设置</title>
+<title>AI 護照 · 手機設定</title>
 <style>
 :root{--bg:#f4f4f0;--card:#ffffff;--ink:#16191d;--muted:#68707a;--line:rgba(22,25,29,.09);--field:#f1f2ee;--green:#166549;--green-dark:#0f4d37;--tint:#e6f2ec;--error:#b42b23;--stage:#15181e;--r:18px;--r-s:12px;color-scheme:light}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;accent-color:var(--green);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang TC","PingFang SC","Segoe UI","Microsoft JhengHei","Microsoft YaHei",sans-serif;accent-color:var(--green);-webkit-font-smoothing:antialiased}
 ::selection{background:#c5e2d3}:focus-visible{outline:3px solid #3c8d6d;outline-offset:2px}[hidden]{display:none!important}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .shell{max-width:460px;margin:auto;padding:max(10px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom))}
@@ -91,96 +91,96 @@ input::file-selector-button{min-height:34px;border:0;background:var(--green);col
 </style>
 </head>
 <body><main class="shell">
-<header class="brand"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#1f5c3f" d="M3 1h10v1h1v12h-1v1H3v-1H2V2h1z"/><path fill="#e6efe6" d="M5 4h6v1h1v4h-1v1H5V9H4V5h1z"/><path fill="#1f5c3f" d="M6 6h1v1H6zm3 0h1v1H9zM5 12h6v1H5z"/></svg>AI 护照
-<ol class="steps" aria-label="设置进度"><li id="progress1">1 连接网络</li><li id="progress2">2 个人资料</li><li id="progress3">3 完成</li></ol></header>
+<header class="brand"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#1f5c3f" d="M3 1h10v1h1v12h-1v1H3v-1H2V2h1z"/><path fill="#e6efe6" d="M5 4h6v1h1v4h-1v1H5V9H4V5h1z"/><path fill="#1f5c3f" d="M6 6h1v1H6zm3 0h1v1H9zM5 12h6v1H5z"/></svg>AI 護照
+<ol class="steps" aria-label="設定進度"><li id="progress1">1 連接網路</li><li id="progress2">2 個人資料</li><li id="progress3">3 完成</li></ol></header>
 
-<div id="setupLoad"><p id="loadStatus" class="status" role="status">正在读取设备设置…</p><button id="retryLoad" class="secondary" type="button" hidden>重新读取</button></div>
+<div id="setupLoad"><p id="loadStatus" class="status" role="status">正在讀取裝置設定…</p><button id="retryLoad" class="secondary" type="button" hidden>重新讀取</button></div>
 <section id="step1" aria-labelledby="title1" hidden>
-<h1 id="title1" tabindex="-1">连接 Wi-Fi</h1>
-<p class="intro">仅支持 2.4 GHz · iPhone 热点请开启“最大兼容性”</p>
+<h1 id="title1" tabindex="-1">連接 Wi-Fi</h1>
+<p class="intro">僅支援 2.4 GHz · iPhone 熱點請開啟「最大相容性」</p>
 <div class="card">
-<div class="field"><div class="row"><label for="network">网络</label><button class="text-button" id="refresh" type="button">刷新列表</button></div>
-<select id="network"><option value="">正在寻找网络…</option></select><p id="scanStatus" class="help" role="status" aria-live="polite">正在扫描附近的 2.4 GHz Wi-Fi…</p></div>
-<div class="field" id="manualField" hidden><label for="ssid">网络名称</label><input id="ssid" type="text" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="完整输入 Wi-Fi 名称"></div>
-<div class="field"><label for="password">密码</label><div class="password"><input id="password" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="Wi-Fi 密码"><button id="showPassword" type="button" aria-label="显示 Wi-Fi 密码">显示</button></div><p class="help" id="passwordHelp"></p></div>
-<div class="field" id="savedField" hidden><label for="savedNetwork">已保存的 Wi-Fi</label><select id="savedNetwork"><option value="">自动选择附近已保存的网络</option></select></div>
+<div class="field"><div class="row"><label for="network">網路</label><button class="text-button" id="refresh" type="button">重新整理列表</button></div>
+<select id="network"><option value="">正在尋找網路…</option></select><p id="scanStatus" class="help" role="status" aria-live="polite">正在掃描附近的 2.4 GHz Wi-Fi…</p></div>
+<div class="field" id="manualField" hidden><label for="ssid">網路名稱</label><input id="ssid" type="text" autocapitalize="off" spellcheck="false" autocomplete="off" placeholder="完整輸入 Wi-Fi 名稱"></div>
+<div class="field"><label for="password">密碼</label><div class="password"><input id="password" type="password" autocomplete="new-password" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="Wi-Fi 密碼"><button id="showPassword" type="button" aria-label="顯示 Wi-Fi 密碼">顯示</button></div><p class="help" id="passwordHelp"></p></div>
+<div class="field" id="savedField" hidden><label for="savedNetwork">已儲存的 Wi-Fi</label><select id="savedNetwork"><option value="">自動選擇附近已儲存的網路</option></select></div>
 </div>
-<button class="text-button" id="manualToggle" type="button" aria-expanded="false">找不到网络？手动输入</button>
+<button class="text-button" id="manualToggle" type="button" aria-expanded="false">找不到網路？手動輸入</button>
 <div id="networkStatus" class="status" role="status" aria-live="polite"></div>
-<div class="actions"><button id="connect" class="primary" type="button" disabled>连接并继续</button><button id="reuse" class="secondary" type="button" hidden>连接已保存的 Wi-Fi</button><button id="keepSaved" class="text-button center" type="button" hidden>返回个人资料</button></div>
-<p class="note">手机提示“无互联网”时，选择继续使用此网络</p>
+<div class="actions"><button id="connect" class="primary" type="button" disabled>連線並繼續</button><button id="reuse" class="secondary" type="button" hidden>連接已儲存的 Wi-Fi</button><button id="keepSaved" class="text-button center" type="button" hidden>返回個人資料</button></div>
+<p class="note">手機提示「無網際網路」時，選擇繼續使用此網路</p>
 </section>
 
 <section id="step2" aria-labelledby="title2" hidden>
-<div class="page-head"><h1 id="title2" tabindex="-1">个人资料</h1><button id="back" class="text-button" type="button">Wi-Fi 设置</button></div>
+<div class="page-head"><h1 id="title2" tabindex="-1">個人資料</h1><button id="back" class="text-button" type="button">Wi-Fi 設定</button></div>
 <p id="connectionSummary" class="intro"></p>
-<p class="intro">以下均可选填，以后也能修改</p>
+<p class="intro">以下皆可選填，日後也能修改</p>
 <div class="card">
-<div class="field"><label for="name">名字</label><input id="name" type="text" maxlength="9" autocomplete="nickname" placeholder="显示在首页"></div>
-<div class="field"><label for="sig">签名</label><input id="sig" type="text" maxlength="30" placeholder="一句话介绍自己"></div>
+<div class="field"><label for="name">名字</label><input id="name" type="text" maxlength="9" autocomplete="nickname" placeholder="顯示在首頁"></div>
+<div class="field"><label for="sig">簽名</label><input id="sig" type="text" maxlength="30" placeholder="一句話介紹自己"></div>
 </div>
 <div class="card">
-<div class="field"><label for="city">城市<span class="optional">用于天气和收音机</span></label>
-<div class="stack"><button id="locate" type="button" class="secondary" data-helper="" aria-describedby="locationHelp">使用手机当前位置</button><p id="locationHelp" class="vh">允许定位后自动匹配附近城市</p><p id="locationStatus" class="status" role="status" aria-live="polite"></p>
-<details id="locationFallback" class="sub" hidden><summary>定位结果没有返回？</summary><div class="detail-body"><label for="locationCode">粘贴定位结果</label><input id="locationCode" type="text" maxlength="100" autocomplete="off" spellcheck="false" placeholder="PPOS:纬度,经度,精度"><button id="importLocation" class="secondary" type="button">使用这个位置</button></div></details>
-<div class="pair"><select id="province" aria-label="筛选省份"><option value="">全部省份</option></select><input id="citySearch" type="text" maxlength="30" placeholder="搜索城市" autocomplete="off" aria-label="搜索城市或区县"></div>
-<select id="city"><option value="">暂不设置城市</option></select></div>
-<p id="cityStatus" class="help" role="status" aria-live="polite">正在读取城市目录…</p></div>
-<div id="customCityFields" hidden><div class="field stack"><input id="customCity" type="text" maxlength="15" placeholder="城市或区县名称" aria-label="自定义城市或区县名称"><select id="customRegion" aria-label="所在省份"><option value="">暂不设置省份</option></select><input id="customRadioCity" type="text" maxlength="15" placeholder="收音机城市（留空同上）" aria-label="收音机城市"><div class="pair even"><input id="customLat" type="text" inputmode="decimal" maxlength="15" placeholder="纬度" aria-label="纬度"><input id="customLon" type="text" inputmode="decimal" maxlength="15" placeholder="经度" aria-label="经度"></div><p class="help">经纬度可从地图获取，留空则只设置收音机城市</p></div></div>
-<button id="retryCities" type="button" class="text-button" hidden>重新加载城市</button>
+<div class="field"><label for="city">城市<span class="optional">用於天氣與收音機</span></label>
+<div class="stack"><button id="locate" type="button" class="secondary" data-helper="" aria-describedby="locationHelp">使用手機目前位置</button><p id="locationHelp" class="vh">允許定位後自動比對附近城市</p><p id="locationStatus" class="status" role="status" aria-live="polite"></p>
+<details id="locationFallback" class="sub" hidden><summary>沒有收到定位結果？</summary><div class="detail-body"><label for="locationCode">貼上定位結果</label><input id="locationCode" type="text" maxlength="100" autocomplete="off" spellcheck="false" placeholder="PPOS:緯度,經度,精準度"><button id="importLocation" class="secondary" type="button">使用這個位置</button></div></details>
+<div class="pair"><select id="province" aria-label="篩選地區"><option value="">全部地區</option></select><input id="citySearch" type="text" maxlength="30" placeholder="搜尋城市" autocomplete="off" aria-label="搜尋城市或區縣"></div>
+<select id="city"><option value="">暫不設定城市</option></select></div>
+<p id="cityStatus" class="help" role="status" aria-live="polite">正在讀取城市目錄…</p></div>
+<div id="customCityFields" hidden><div class="field stack"><input id="customCity" type="text" maxlength="15" placeholder="城市或區縣名稱" aria-label="自訂城市或區縣名稱"><select id="customRegion" aria-label="所在地區"><option value="">暫不設定地區</option></select><input id="customRadioCity" type="text" maxlength="15" placeholder="收音機城市（留空同上）" aria-label="收音機城市"><div class="pair even"><input id="customLat" type="text" inputmode="decimal" maxlength="15" placeholder="緯度" aria-label="緯度"><input id="customLon" type="text" inputmode="decimal" maxlength="15" placeholder="經度" aria-label="經度"></div><p class="help">經緯度可從地圖取得，留空則只設定收音機城市</p></div></div>
+<button id="retryCities" type="button" class="text-button" hidden>重新載入城市</button>
 </div>
 
 <div class="group">
-<details id="portraitSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg></span>首页人像<small id="avatarState">可稍后上传</small></summary><div class="detail-body">
-<div class="file-pick"><label for="file">选择一张清晰的人像</label><input type="file" id="file" name="portrait" accept="image/*" aria-describedby="avatarPickerHelp"></div>
-<details class="sub picker-help"><summary>选图没有反应？</summary><div class="detail-body"><label for="fileFallback">从文件选择</label><input type="file" id="fileFallback" name="portraitFile" aria-describedby="avatarPickerHelp"><p id="avatarPickerHelp" class="help">支持 JPEG、PNG。仍打不开时，用系统浏览器访问 192.168.4.1</p></div></details>
+<details id="portraitSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-7 8-7s7 2.5 8 7"/></svg></span>首頁人像<small id="avatarState">可稍後上傳</small></summary><div class="detail-body">
+<div class="file-pick"><label for="file">選擇一張清晰的人像</label><input type="file" id="file" name="portrait" accept="image/*" aria-describedby="avatarPickerHelp"></div>
+<details class="sub picker-help"><summary>選圖沒有反應？</summary><div class="detail-body"><label for="fileFallback">從檔案選擇</label><input type="file" id="fileFallback" name="portraitFile" aria-describedby="avatarPickerHelp"><p id="avatarPickerHelp" class="help">支援 JPEG、PNG。仍無法開啟時，請用系統瀏覽器開啟 192.168.4.1</p></div></details>
 <div id="photoTools" class="photo-tools" hidden>
-<fieldset class="portrait-presets"><legend>风格</legend><div class="portrait-segments" id="portraitStyles"></div></fieldset>
+<fieldset class="portrait-presets"><legend>風格</legend><div class="portrait-segments" id="portraitStyles"></div></fieldset>
 <fieldset class="portrait-presets" id="portraitTextureRow" hidden><legend>效果</legend><div class="portrait-segments texture-segments">
-<label><input type="radio" name="portraitTexture" id="portraitTextureDot" value="1"><span>点阵</span></label>
-<label><input type="radio" name="portraitTexture" id="portraitTextureFlat" value="2"><span>平涂</span></label>
-<label><input type="radio" name="portraitTexture" id="portraitTextureHybrid" value="3" checked><span>平涂＋点阵</span></label>
+<label><input type="radio" name="portraitTexture" id="portraitTextureDot" value="1"><span>點陣</span></label>
+<label><input type="radio" name="portraitTexture" id="portraitTextureFlat" value="2"><span>平塗</span></label>
+<label><input type="radio" name="portraitTexture" id="portraitTextureHybrid" value="3" checked><span>平塗＋點陣</span></label>
 </div></fieldset>
-<div class="crop-stage"><div class="crop-layout"><div class="vp-wrap"><div id="vp"><img id="pv" alt="人像取景预览"><div class="vp-guide" aria-hidden="true"></div></div></div><div class="device-card"><div class="device-bar"><i></i><span>PASSPORT</span></div><canvas id="binc" width="96" height="138" aria-label="设备人像预览"></canvas><p class="device-cap">设备实效</p></div></div><p class="stage-hint">拖动或双指缩放 · 松手刷新</p></div>
+<div class="crop-stage"><div class="crop-layout"><div class="vp-wrap"><div id="vp"><img id="pv" alt="人像取景預覽"><div class="vp-guide" aria-hidden="true"></div></div></div><div class="device-card"><div class="device-bar"><i></i><span>PASSPORT</span></div><canvas id="binc" width="96" height="138" aria-label="裝置人像預覽"></canvas><p class="device-cap">裝置實效</p></div></div><p class="stage-hint">拖曳或雙指縮放 · 放開更新</p></div>
 <div class="controls-card">
-<div class="slider"><label for="zm" class="caption">缩放</label><input type="range" id="zm" min="100" max="400" step="10" value="100"><span class="slider-value"><input type="number" id="zmValue" min="100" max="400" step="10" value="100" inputmode="numeric" aria-label="缩放数值"><span class="slider-unit">%</span></span><div class="slider-ticks" id="zmTicks" aria-hidden="true"></div></div>
-<div class="slider"><label for="portraitBrightness" class="caption">明暗</label><input type="range" id="portraitBrightness" min="-48" max="48" step="8" value="0"><span class="slider-value"><input type="number" id="portraitBrightnessValue" min="-48" max="48" step="8" value="0" inputmode="numeric" aria-label="明暗数值"><span class="slider-unit"></span></span><div class="slider-ticks" id="portraitBrightnessTicks" aria-hidden="true"></div></div>
-<div class="slider" id="portraitColorRow"><label for="portraitColor" class="caption">颜色</label><input type="range" id="portraitColor" min="0" max="100" step="10" value="100"><span class="slider-value"><input type="number" id="portraitColorValue" min="0" max="100" step="10" value="100" inputmode="numeric" aria-label="颜色保留度"><span class="slider-unit">%</span></span><div class="slider-ticks" id="portraitColorTicks" aria-hidden="true"></div></div>
-<label class="check"><input type="checkbox" id="portraitBackground"> 去除纯色背景</label>
+<div class="slider"><label for="zm" class="caption">縮放</label><input type="range" id="zm" min="100" max="400" step="10" value="100"><span class="slider-value"><input type="number" id="zmValue" min="100" max="400" step="10" value="100" inputmode="numeric" aria-label="縮放數值"><span class="slider-unit">%</span></span><div class="slider-ticks" id="zmTicks" aria-hidden="true"></div></div>
+<div class="slider"><label for="portraitBrightness" class="caption">明暗</label><input type="range" id="portraitBrightness" min="-48" max="48" step="8" value="0"><span class="slider-value"><input type="number" id="portraitBrightnessValue" min="-48" max="48" step="8" value="0" inputmode="numeric" aria-label="明暗數值"><span class="slider-unit"></span></span><div class="slider-ticks" id="portraitBrightnessTicks" aria-hidden="true"></div></div>
+<div class="slider" id="portraitColorRow"><label for="portraitColor" class="caption">色彩</label><input type="range" id="portraitColor" min="0" max="100" step="10" value="100"><span class="slider-value"><input type="number" id="portraitColorValue" min="0" max="100" step="10" value="100" inputmode="numeric" aria-label="色彩保留度"><span class="slider-unit">%</span></span><div class="slider-ticks" id="portraitColorTicks" aria-hidden="true"></div></div>
+<label class="check"><input type="checkbox" id="portraitBackground"> 去除純色背景</label>
 </div></div>
 <p id="avatarStatus" class="status" role="status"></p></div></details>
 
-<details id="cardSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h3.5M14.5 13.5h3.5"/></svg></span>随身名片<small id="shareState">最多 6 张</small></summary><div class="detail-body">
-<p class="help">首页按上键查看 · 建议 3:4 比例</p>
-<div class="file-pick"><label for="shareFile" id="sharePickLabel">一次添加多张图片（最多 6 张）</label><input type="file" id="shareFile" name="card" multiple aria-describedby="shareBatchHelp"><p id="shareBatchHelp" class="help">长按图片可多选 · JPEG / PNG / WebP</p></div>
-<details class="sub picker-help"><summary>改用相册选择</summary><div class="detail-body"><label for="shareFileFallback">从相册添加</label><input type="file" id="shareFileFallback" name="cardPhotos" accept="image/*" multiple aria-describedby="sharePickerHelp"><p id="sharePickerHelp" class="help">相册只能单选时，请用上面的文件入口</p></div></details><input type="file" id="shareReplace" name="cardReplacement" hidden aria-hidden="true">
-<p id="shareStatus" class="status" role="status" aria-live="polite"></p><p id="cardUsage" class="saved" role="status"></p><div id="cardList" aria-label="名片图片列表"></div><canvas id="sharec" width="240" height="320" aria-label="彩色名片预览" hidden></canvas></div></details>
+<details id="cardSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h3.5M14.5 13.5h3.5"/></svg></span>隨身名片<small id="shareState">最多 6 張</small></summary><div class="detail-body">
+<p class="help">首頁按上鍵查看 · 建議 3:4 比例</p>
+<div class="file-pick"><label for="shareFile" id="sharePickLabel">一次新增多張圖片（最多 6 張）</label><input type="file" id="shareFile" name="card" multiple aria-describedby="shareBatchHelp"><p id="shareBatchHelp" class="help">長按圖片可多選 · JPEG / PNG / WebP</p></div>
+<details class="sub picker-help"><summary>改用相簿選擇</summary><div class="detail-body"><label for="shareFileFallback">從相簿新增</label><input type="file" id="shareFileFallback" name="cardPhotos" accept="image/*" multiple aria-describedby="sharePickerHelp"><p id="sharePickerHelp" class="help">相簿只能單選時，請使用上方的檔案入口</p></div></details><input type="file" id="shareReplace" name="cardReplacement" hidden aria-hidden="true">
+<p id="shareStatus" class="status" role="status" aria-live="polite"></p><p id="cardUsage" class="saved" role="status"></p><div id="cardList" aria-label="名片圖片列表"></div><canvas id="sharec" width="240" height="320" aria-label="彩色名片預覽" hidden></canvas></div></details>
 
-<details id="voiceSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>电脑语音输入<small>Windows</small></summary><div class="detail-body">
-<p class="help">电脑打开链接去配置即可使用。</p>
-<button class="secondary" id="copyVoiceTutorial" type="button">复制教程链接</button>
-<input id="voiceTutorialLink" aria-label="教程链接" readonly hidden value="https://github.com/manchunx7-bit/passport-os">
+<details id="voiceSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg></span>電腦語音輸入<small>Windows</small></summary><div class="detail-body">
+<p class="help">在電腦開啟連結完成設定即可使用。</p>
+<button class="secondary" id="copyVoiceTutorial" type="button">複製教學連結</button>
+<input id="voiceTutorialLink" aria-label="教學連結" readonly hidden value="https://github.com/manchunx7-bit/passport-os">
 <p id="voiceCopyStatus" class="status" role="status" aria-live="polite"></p>
 </div></details>
 
-<details id="museSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z"/><path d="M12 6.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" stroke="none"/></svg></span>Muse 助手<small id="museState">可选配置</small></summary><div class="detail-body">
-<p class="help">需要 Muse 账号和 SDK Token（在 gadgets.muse.ai 申请）。保存后，在手机 Muse 中添加设备。<a href="https://github.com/manchunx7-bit/ai-passport-muse" target="_blank" rel="noopener noreferrer">查看教程</a></p>
-<p id="museSaved" class="saved" role="status">正在读取设备中的 Muse 配置…</p>
+<details id="museSection"><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z"/><path d="M12 6.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor" stroke="none"/></svg></span>Muse 助理<small id="museState">選用設定</small></summary><div class="detail-body">
+<p class="help">需要 Muse 帳號與 SDK Token（於 gadgets.muse.ai 申請）。儲存後，在手機 Muse 中新增裝置。<a href="https://github.com/manchunx7-bit/ai-passport-muse" target="_blank" rel="noopener noreferrer">查看教學</a></p>
+<p id="museSaved" class="saved" role="status">正在讀取裝置中的 Muse 設定…</p>
 <div><label for="museToken">SDK Token</label><input id="museToken" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="63" placeholder="mgst_…" aria-describedby="museSaved" disabled></div>
-<div class="proxy-settings"><p class="field-title">电脑代理（可选）</p><div class="pair proxy"><div><label for="museProxyHost">电脑 IP</label><input id="museProxyHost" inputmode="decimal" autocomplete="off" maxlength="15" placeholder="192.168.1.20" aria-label="电脑代理 IP"></div><div><label for="museProxyPort">端口</label><input id="museProxyPort" type="number" min="1" max="65535" inputmode="numeric" placeholder="7897" aria-label="代理端口"></div></div><p class="help">清空 IP 后保存即切回直连</p></div>
-<button id="useSavedMuse" type="button" class="secondary" hidden>使用已保存配置</button><button id="retryMuse" type="button" class="text-button" hidden>重新读取配置</button>
-<button id="saveMuse" type="button" class="secondary" disabled>保存 Muse 配置</button><p id="museStatus" class="status" role="status" aria-live="polite"></p></div></details>
+<div class="proxy-settings"><p class="field-title">電腦代理（選用）</p><div class="pair proxy"><div><label for="museProxyHost">電腦 IP</label><input id="museProxyHost" inputmode="decimal" autocomplete="off" maxlength="15" placeholder="192.168.1.20" aria-label="電腦代理 IP"></div><div><label for="museProxyPort">連接埠</label><input id="museProxyPort" type="number" min="1" max="65535" inputmode="numeric" placeholder="7897" aria-label="代理連接埠"></div></div><p class="help">清空 IP 後儲存即切換為直連</p></div>
+<button id="useSavedMuse" type="button" class="secondary" hidden>使用已儲存設定</button><button id="retryMuse" type="button" class="text-button" hidden>重新讀取設定</button>
+<button id="saveMuse" type="button" class="secondary" disabled>儲存 Muse 設定</button><p id="museStatus" class="status" role="status" aria-live="polite"></p></div></details>
 </div>
 
 <div id="saveStatus" class="status" role="status" aria-live="polite"></div>
-<div class="actions"><button id="save" class="primary" type="button">保存并完成</button></div>
+<div class="actions"><button id="save" class="primary" type="button">儲存並完成</button></div>
 </section>
 
 <section id="step3" class="complete" aria-labelledby="title3" hidden>
 <svg class="success-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#e6efe6"/><path d="m20 32 8 8 16-17" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<h1 id="title3" tabindex="-1">设置完成</h1>
-<div class="card recap"><strong id="doneName">AI 护照</strong><span id="doneSummary">资料已保存</span></div>
-<p class="intro">设备即将回到首页，手机可切回常用 Wi-Fi。<br>以后修改：设备“设置 → 手机设置”</p>
+<h1 id="title3" tabindex="-1">設定完成</h1>
+<div class="card recap"><strong id="doneName">AI 護照</strong><span id="doneSummary">資料已儲存</span></div>
+<p class="intro">裝置即將回到首頁，手機可切回常用 Wi-Fi。<br>日後修改：裝置「設定 → 手機設定」</p>
 </section>
 </main>
 <script>
@@ -196,27 +196,29 @@ let scanTimer=null,scanRound=0,scanning=false;
 let cities=[],loadedProfile={},cityCatalogLoaded=false;
 let locatedProfile=null,locationRequest=null,locationTimer=null,locationGeneration=0;
 const provinces=['北京','天津','河北','山西','内蒙古','辽宁','吉林','黑龙江','上海','江苏','浙江','安徽','福建','江西','山东','河南','湖北','湖南','广东','广西','海南','重庆','四川','贵州','云南','西藏','陕西','甘肃','青海','宁夏','新疆','香港','澳门','台湾'];
-for(const p of provinces){$('province').add(new Option(p,p));$('customRegion').add(new Option(p,p))}
-function cityOption(c){return new Option(c[1]+' · '+c[4]+(c[5]!==c[1]?' / '+c[5]:''),c[0])}
-function filterCities(){const selected=$('city').value,region=$('province').value,query=$('citySearch').value.trim();const matches=cities.filter(c=>(!region||c[4]===region)&&(!query||c[1].includes(query)||c[5].includes(query)));const visible=matches.slice(0,200),options=[new Option('暂不设置城市','')];for(const c of visible)options.push(cityOption(c));const current=cities.find(c=>c[0]===selected);if(current&&!visible.includes(current))options.push(new Option('已选择：'+current[1]+' · '+current[4],current[0]));const saved=selected==='__saved'&&loadedProfile.city;if(saved)options.push(new Option('已保存：'+loadedProfile.city,'__saved'));options.push(new Option('自定义城市或区县','__custom'));$('city').replaceChildren(...options);$('city').value=current?selected:saved?'__saved':selected==='__custom'?'__custom':'';$('retryCities').hidden=cityCatalogLoaded;say('cityStatus',cityCatalogLoaded?(matches.length?'找到 '+matches.length+' 个地点，共 '+cities.length+' 个。'+(matches.length>200?'显示前 200 个，请筛选省份或搜索。':''):'没有找到匹配地点。可选择“自定义城市或区县”。'):'城市目录未能读取，已有城市信息会保留。请重新加载。')}
+const regionNames={内蒙古:'內蒙古',辽宁:'遼寧',黑龙江:'黑龍江',江苏:'江蘇',广东:'廣東',广西:'廣西',重庆:'重慶',贵州:'貴州',云南:'雲南',陕西:'陝西',宁夏:'寧夏',澳门:'澳門',台湾:'台灣'};
+function regionLabel(r){return regionNames[r]||r}
+for(const p of provinces){$('province').add(new Option(regionLabel(p),p));$('customRegion').add(new Option(regionLabel(p),p))}
+function cityOption(c){return new Option(c[1]+' · '+regionLabel(c[4])+(c[5]!==c[1]?' / '+c[5]:''),c[0])}
+function filterCities(){const selected=$('city').value,region=$('province').value,query=$('citySearch').value.trim().replace(/臺/g,'台');const matches=cities.filter(c=>(!region||c[4]===region)&&(!query||c[1].includes(query)||c[5].includes(query)));const visible=matches.slice(0,200),options=[new Option('暫不設定城市','')];for(const c of visible)options.push(cityOption(c));const current=cities.find(c=>c[0]===selected);if(current&&!visible.includes(current))options.push(new Option('已選擇：'+current[1]+' · '+regionLabel(current[4]),current[0]));const saved=selected==='__saved'&&loadedProfile.city;if(saved)options.push(new Option('已儲存：'+loadedProfile.city,'__saved'));options.push(new Option('自訂城市或區縣','__custom'));$('city').replaceChildren(...options);$('city').value=current?selected:saved?'__saved':selected==='__custom'?'__custom':'';$('retryCities').hidden=cityCatalogLoaded;say('cityStatus',cityCatalogLoaded?(matches.length?'找到 '+matches.length+' 個地點，共 '+cities.length+' 個。'+(matches.length>200?'顯示前 200 個，請篩選地區或搜尋。':''):'沒有找到符合地點。可選擇「自訂城市或區縣」。'):'城市目錄未能讀取，已有城市資訊會保留。請重新載入。')}
 function selectCity(){const custom=$('city').value==='__custom';$('customCityFields').hidden=!custom;if(custom&&!$('customRegion').value)$('customRegion').value=$('province').value}
 $('province').onchange=filterCities;$('citySearch').oninput=filterCities;$('city').onchange=()=>{cancelLocation();locatedProfile=null;say('locationStatus','');selectCity()};
 async function loadCities(){try{const list=await api('/api/cities');if(!Array.isArray(list)||!list.length)throw new Error('invalid directory');cities=list;cityCatalogLoaded=true}catch(e){cityCatalogLoaded=false}filterCities()}
-function restoreCity(profile){cancelLocation();locatedProfile=null;loadedProfile=profile;$('citySearch').value='';$('province').value=profile.region||'';filterCities();const known=cities.filter(c=>c[1]===profile.city&&(!profile.region||c[4]===profile.region));const closest=known.find(c=>Math.abs(c[2]-Number(profile.lat))<.02&&Math.abs(c[3]-Number(profile.lon))<.02)||(!profile.lat&&!profile.lon&&known.length===1?known[0]:null);if(closest){$('province').value=closest[4];filterCities();if(!Array.from($('city').options).some(o=>o.value===closest[0]))$('city').add(cityOption(closest));$('city').value=closest[0];if(validPosition(Number(profile.lat),Number(profile.lon),0)&&profile.lat&&profile.lon)locatedProfile={id:closest[0],lat:profile.lat,lon:profile.lon}}else if(profile.city&&!cityCatalogLoaded){if(!Array.from($('city').options).some(o=>o.value==='__saved'))$('city').add(new Option('已保存：'+profile.city,'__saved'));$('city').value='__saved'}else if(profile.city){$('city').value='__custom';for(const [id,key] of [['customCity','city'],['customRegion','region'],['customRadioCity','radio_city'],['customLat','lat'],['customLon','lon']])$(id).value=profile[key]||''}else $('city').value='';selectCity()}
+function restoreCity(profile){cancelLocation();locatedProfile=null;loadedProfile=profile;$('citySearch').value='';$('province').value=profile.region||'';filterCities();const known=cities.filter(c=>c[1]===profile.city&&(!profile.region||c[4]===profile.region));const closest=known.find(c=>Math.abs(c[2]-Number(profile.lat))<.02&&Math.abs(c[3]-Number(profile.lon))<.02)||(!profile.lat&&!profile.lon&&known.length===1?known[0]:null);if(closest){$('province').value=closest[4];filterCities();if(!Array.from($('city').options).some(o=>o.value===closest[0]))$('city').add(cityOption(closest));$('city').value=closest[0];if(validPosition(Number(profile.lat),Number(profile.lon),0)&&profile.lat&&profile.lon)locatedProfile={id:closest[0],lat:profile.lat,lon:profile.lon}}else if(profile.city&&!cityCatalogLoaded){if(!Array.from($('city').options).some(o=>o.value==='__saved'))$('city').add(new Option('已儲存：'+profile.city,'__saved'));$('city').value='__saved'}else if(profile.city){$('city').value='__custom';for(const [id,key] of [['customCity','city'],['customRegion','region'],['customRadioCity','radio_city'],['customLat','lat'],['customLon','lon']])$(id).value=profile[key]||''}else $('city').value='';selectCity()}
 $('retryCities').onclick=async()=>{const saved=$('city').value==='__saved';$('retryCities').disabled=true;try{await loadCities();if(saved&&$('city').value==='__saved')restoreCity(loadedProfile)}finally{$('retryCities').disabled=false}};
-function selectedCityProfile(){if($('city').value==='__saved')return Object.fromEntries(['city','lat','lon','region','radio_city','country_code'].map(key=>[key,loadedProfile[key]||'']));const chosen=cities.find(c=>c[0]===$('city').value);if(chosen){const position=locatedProfile?.id===chosen[0]?locatedProfile:null;return {city:chosen[1],lat:position?.lat||String(chosen[2]),lon:position?.lon||String(chosen[3]),region:chosen[4],radio_city:chosen[5],country_code:chosen[6]}}if($('city').value!=='__custom')return {city:'',lat:'',lon:'',region:'',radio_city:'',country_code:''};const city=$('customCity').value.trim(),region=$('customRegion').value,radio_city=$('customRadioCity').value.trim()||city,lat=$('customLat').value.trim(),lon=$('customLon').value.trim();if(!city)throw new Error('请填写自定义城市名称。');const decimal=v=>/^[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(v);if((lat||lon)&&(!decimal(lat)||!decimal(lon)||Math.abs(Number(lat))>90||Math.abs(Number(lon))>180))throw new Error('请填写有效的纬度与经度；纬度在 -90 到 90、经度在 -180 到 180 之间。');const country_code=({香港:'HK',澳门:'MO',台湾:'TW'})[region]||'CN';return {city,lat,lon,region,radio_city,country_code}}
+function selectedCityProfile(){if($('city').value==='__saved')return Object.fromEntries(['city','lat','lon','region','radio_city','country_code'].map(key=>[key,loadedProfile[key]||'']));const chosen=cities.find(c=>c[0]===$('city').value);if(chosen){const position=locatedProfile?.id===chosen[0]?locatedProfile:null;return {city:chosen[1],lat:position?.lat||String(chosen[2]),lon:position?.lon||String(chosen[3]),region:chosen[4],radio_city:chosen[5],country_code:chosen[6]}}if($('city').value!=='__custom')return {city:'',lat:'',lon:'',region:'',radio_city:'',country_code:''};const city=$('customCity').value.trim(),region=$('customRegion').value,radio_city=$('customRadioCity').value.trim()||city,lat=$('customLat').value.trim(),lon=$('customLon').value.trim();if(!city)throw new Error('請填寫自訂城市名稱。');const decimal=v=>/^[+-]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(v);if((lat||lon)&&(!decimal(lat)||!decimal(lon)||Math.abs(Number(lat))>90||Math.abs(Number(lon))>180))throw new Error('請填寫有效的緯度與經度；緯度在 -90 到 90、經度在 -180 到 180 之間。');const country_code=({香港:'HK',澳门:'MO',台湾:'TW'})[region]||'CN';return {city,lat,lon,region,radio_city,country_code}}
 function validPosition(lat,lon,accuracy){return [lat,lon,accuracy].every(v=>typeof v==='number'&&Number.isFinite(v))&&Math.abs(lat)<=90&&Math.abs(lon)<=180&&accuracy>=0}
 function distanceKm(lat,lon,c){const rad=Math.PI/180,a=Math.sin((c[2]-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(c[2]*rad)*Math.sin((c[3]-lon)*rad/2)**2;return 12742*Math.asin(Math.min(1,Math.sqrt(a)))}
-function applyPhonePosition(lat,lon,accuracy){if(!validPosition(lat,lon,accuracy))throw new Error('定位结果无效，请重新定位。');if(accuracy>50000)throw new Error('定位范围太大，请开启精确位置后重试，或手动选择城市。');if(!cityCatalogLoaded||!cities.length)throw new Error('城市目录尚未读到，请刷新后再定位；也可手动填写城市与经纬度。');let nearest=null,distance=Infinity;for(const c of cities){const km=distanceKm(lat,lon,c);if(km<distance){distance=km;nearest=c}}if(distance>100)throw new Error('此位置附近没有目录地点，请手动填写所在城市。');$('province').value=nearest[4];$('citySearch').value='';filterCities();if(!Array.from($('city').options).some(o=>o.value===nearest[0]))$('city').add(cityOption(nearest));$('city').value=nearest[0];selectCity();locatedProfile={id:nearest[0],lat:lat.toFixed(6),lon:lon.toFixed(6)};say('locationStatus','附近地点：'+nearest[4]+' / '+nearest[5]+(nearest[1]!==nearest[5]?' / '+nearest[1]:'')+'。定位精度约 '+Math.ceil(accuracy)+' 米，请核对城市后保存；天气使用手机经纬度。');return nearest}
+function applyPhonePosition(lat,lon,accuracy){if(!validPosition(lat,lon,accuracy))throw new Error('定位結果無效，請重新定位。');if(accuracy>50000)throw new Error('定位範圍過大，請開啟精確位置後重試，或手動選擇城市。');if(!cityCatalogLoaded||!cities.length)throw new Error('城市目錄尚未讀取到，請重新整理後再定位；也可手動填寫城市與經緯度。');let nearest=null,distance=Infinity;for(const c of cities){const km=distanceKm(lat,lon,c);if(km<distance){distance=km;nearest=c}}if(distance>100)throw new Error('此位置附近沒有目錄地點，請手動填寫所在城市。');$('province').value=nearest[4];$('citySearch').value='';filterCities();if(!Array.from($('city').options).some(o=>o.value===nearest[0]))$('city').add(cityOption(nearest));$('city').value=nearest[0];selectCity();locatedProfile={id:nearest[0],lat:lat.toFixed(6),lon:lon.toFixed(6)};say('locationStatus','附近地點：'+regionLabel(nearest[4])+' / '+nearest[5]+(nearest[1]!==nearest[5]?' / '+nearest[1]:'')+'。定位精準度約 '+Math.ceil(accuracy)+' 公尺，請核對城市後儲存；天氣使用手機經緯度。');return nearest}
 function cancelLocation(){locationGeneration++;clearTimeout(locationTimer);locationTimer=null;if(locationRequest){clearTimeout(locationRequest.timer);locationRequest=null}$('locate').disabled=false}
-function locationFailure(code){return ({1:'未获得定位权限，请在浏览器或手机设置中允许位置访问，或手动选择城市。',2:'暂时无法获取位置，请开启手机定位后重试，或手动选择城市。',3:'定位等待超时，请移到信号较好的位置后重试，或手动选择城市。'})[code]||'定位未成功，请重试或手动选择城市。'}
+function locationFailure(code){return ({1:'未取得定位權限，請在瀏覽器或手機設定中允許位置存取，或手動選擇城市。',2:'暫時無法取得位置，請開啟手機定位後重試，或手動選擇城市。',3:'定位等待逾時，請移至訊號較佳的位置後重試，或手動選擇城市。'})[code]||'定位未成功，請重試或手動選擇城市。'}
 function locationHelper(){try{const url=new URL($('locate').dataset.helper);return url.protocol==='https:'&&!url.username&&!url.password?url:null}catch(e){return null}}
-function locatePhone(){cancelLocation();const generation=locationGeneration;if(window.isSecureContext&&navigator.geolocation){$('locate').disabled=true;say('locationStatus','正在获取位置，请允许浏览器访问手机位置…');const timer=locationTimer=setTimeout(()=>{if(generation===locationGeneration){cancelLocation();say('locationStatus',locationFailure(3),true)}},45000);navigator.geolocation.getCurrentPosition(position=>{if(generation!==locationGeneration)return;clearTimeout(timer);cancelLocation();try{applyPhonePosition(position.coords.latitude,position.coords.longitude,position.coords.accuracy)}catch(e){say('locationStatus',e.message,true)}},error=>{if(generation!==locationGeneration)return;clearTimeout(timer);cancelLocation();say('locationStatus',locationFailure(error.code),true)},{enableHighAccuracy:true,timeout:20000,maximumAge:60000});return}const helper=locationHelper();if(!helper){say('locationStatus','当前设备热点页面无法调用手机定位，联网定位入口尚未启用。请先手动选择城市。',true);return}const random=new Uint8Array(16);window.crypto.getRandomValues(random);const request=Array.from(random,b=>b.toString(16).padStart(2,'0')).join('');helper.hash=new URLSearchParams({origin:window.location.origin,request}).toString();const popup=window.open(helper.href,'passport-location');if(!popup){say('locationStatus','定位页未能打开，请允许浏览器打开新窗口后重试。',true);return}$('locationFallback').hidden=false;const timer=setTimeout(()=>{if(locationRequest?.request===request){cancelLocation();say('locationStatus','尚未收到定位结果，请返回定位页重试，或复制结果到此页。',true)}},180000);locationRequest={request,popup,origin:helper.origin,timer};$('locate').disabled=true;say('locationStatus','已打开手机定位页。请保持此页打开；定位页需要联网，返回保存时请连接设备热点。')}
+function locatePhone(){cancelLocation();const generation=locationGeneration;if(window.isSecureContext&&navigator.geolocation){$('locate').disabled=true;say('locationStatus','正在取得位置，請允許瀏覽器存取手機位置…');const timer=locationTimer=setTimeout(()=>{if(generation===locationGeneration){cancelLocation();say('locationStatus',locationFailure(3),true)}},45000);navigator.geolocation.getCurrentPosition(position=>{if(generation!==locationGeneration)return;clearTimeout(timer);cancelLocation();try{applyPhonePosition(position.coords.latitude,position.coords.longitude,position.coords.accuracy)}catch(e){say('locationStatus',e.message,true)}},error=>{if(generation!==locationGeneration)return;clearTimeout(timer);cancelLocation();say('locationStatus',locationFailure(error.code),true)},{enableHighAccuracy:true,timeout:20000,maximumAge:60000});return}const helper=locationHelper();if(!helper){say('locationStatus','目前裝置熱點頁面無法呼叫手機定位，連網定位入口尚未啟用。請先手動選擇城市。',true);return}const random=new Uint8Array(16);window.crypto.getRandomValues(random);const request=Array.from(random,b=>b.toString(16).padStart(2,'0')).join('');helper.hash=new URLSearchParams({origin:window.location.origin,request}).toString();const popup=window.open(helper.href,'passport-location');if(!popup){say('locationStatus','定位頁未能開啟，請允許瀏覽器開啟新視窗後重試。',true);return}$('locationFallback').hidden=false;const timer=setTimeout(()=>{if(locationRequest?.request===request){cancelLocation();say('locationStatus','尚未收到定位結果，請返回定位頁重試，或複製結果到此頁。',true)}},180000);locationRequest={request,popup,origin:helper.origin,timer};$('locate').disabled=true;say('locationStatus','已開啟手機定位頁。請保持此頁開啟；定位頁需要連網，返回儲存時請連接裝置熱點。')}
 function receiveLocation(event){const job=locationRequest,data=event.data;if(!job||event.source!==job.popup||event.origin!==job.origin||data?.type!=='passport-position'||data.request!==job.request)return;cancelLocation();try{applyPhonePosition(data.lat,data.lon,data.accuracy)}catch(e){say('locationStatus',e.message,true)}}
 $('locate').onclick=locatePhone;window.addEventListener('message',receiveLocation);
 // Keep the unconfigured HTTPS handoff out of the offline device flow.
 const canLocate=Boolean((window.isSecureContext&&navigator.geolocation)||locationHelper());$('locate').hidden=!canLocate;$('locationHelp').hidden=!canLocate;
-$('importLocation').onclick=()=>{const match=$('locationCode').value.trim().match(/^PPOS:([+-]?\d+(?:\.\d+)?),([+-]?\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/);if(!match){say('locationStatus','请完整粘贴定位页生成的结果，以 PPOS: 开头。',true);return}try{applyPhonePosition(Number(match[1]),Number(match[2]),Number(match[3]));cancelLocation()}catch(e){say('locationStatus',e.message,true)}};
+$('importLocation').onclick=()=>{const match=$('locationCode').value.trim().match(/^PPOS:([+-]?\d+(?:\.\d+)?),([+-]?\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/);if(!match){say('locationStatus','請完整貼上定位頁產生的結果，以 PPOS: 開頭。',true);return}try{applyPhonePosition(Number(match[1]),Number(match[2]),Number(match[3]));cancelLocation()}catch(e){say('locationStatus',e.message,true)}};
 async function api(path,body){
  const controller=new AbortController();
  // Avatar retries may include two socket waits; keep the client deadline outside them.
@@ -228,27 +230,27 @@ async function api(path,body){
   r=await fetch(path+(path.includes('?')?'&':'?')+'t='+encodeURIComponent(window.__T||''),options);
   try{j=await r.json()}catch(e){if(r.ok||controller.signal.aborted)throw e}
  }catch{
-  const error=new Error('未收到设备响应。请确认手机仍连接设备热点。');
+  const error=new Error('未收到裝置回應。請確認手機仍連接裝置熱點。');
   error.path=path;throw error;
  }finally{clearTimeout(timer)}
  if(!r.ok){
   const errors={
-   unauthorized:'设置页面已失效，请刷新后重试。',saved_not_found:'附近暂未发现可用的已保存网络。请选择指定网络重试，或只修改个人资料。',
-   network_required:'请先连接 Wi-Fi，再完成设置。',busy:'正在处理连接，请稍等。',credentials:'请检查网络名称与密码长度。',
-   storage_full:'设备存储空间不足，请先移除不需要的图片并保存，再添加新图片。',card_image:'图片格式不符合要求，请重新选择并压缩。',card_order:'图片列表未能保存，请重试。',
-   avatar_size:'头像数据长度不匹配，请刷新设置页并重新选择图片。',avatar_recv:'头像传输中断，请保持连接设备热点后重试。',
-   avatar_store:j.code==='ESP_ERR_NO_MEM'?'设备内存不足，头像未保存，请稍后重试。':'头像未能写入设备，原头像已保留。请重试；若持续失败，请反馈此提示。'
+   unauthorized:'設定頁面已失效，請重新整理後重試。',saved_not_found:'附近暫未發現可用的已儲存網路。請選擇指定網路重試，或只修改個人資料。',
+   network_required:'請先連接 Wi-Fi，再完成設定。',busy:'正在處理連線，請稍候。',credentials:'請檢查網路名稱與密碼長度。',
+   storage_full:'裝置儲存空間不足，請先移除不需要的圖片並儲存，再新增圖片。',card_image:'圖片格式不符合要求，請重新選擇並壓縮。',card_order:'圖片列表未能儲存，請重試。',
+   avatar_size:'大頭貼資料長度不符，請重新整理設定頁並重新選擇圖片。',avatar_recv:'大頭貼傳輸中斷，請保持連接裝置熱點後重試。',
+   avatar_store:j.code==='ESP_ERR_NO_MEM'?'裝置記憶體不足，大頭貼未儲存，請稍後重試。':'大頭貼未能寫入裝置，原圖已保留。請重試；若持續失敗，請回報此提示。'
   };
-  const error=new Error(errors[j.error]||'设备未能保存，请重试。');
+  const error=new Error(errors[j.error]||'裝置未能儲存，請重試。');
   error.code=j.error||'rejected';error.deviceCode=j.code||'';error.path=path;throw error;
  }
  return j;
 }
 function step(n){page=n;$('setupLoad').hidden=true;if(n!==1)clearTimeout(scanTimer);for(let i=1;i<=3;i++){ $('step'+i).hidden=i!==n;const p=$('progress'+i);if(i===n)p.setAttribute('aria-current','step');else p.removeAttribute('aria-current');p.classList.toggle('done',i<n)}$('title'+n).focus({preventScroll:true});window.scrollTo(0,0)}
-function lockNetwork(lock){busy=lock;if(lock)clearTimeout(scanTimer);for(const id of ['connect','reuse','keepSaved','refresh','network','savedNetwork','ssid','password','manualToggle'])$(id).disabled=lock;$('network').disabled=lock||manual;$('connect').textContent=lock?'正在连接…':'连接并继续'}
+function lockNetwork(lock){busy=lock;if(lock)clearTimeout(scanTimer);for(const id of ['connect','reuse','keepSaved','refresh','network','savedNetwork','ssid','password','manualToggle'])$(id).disabled=lock;$('network').disabled=lock||manual;$('connect').textContent=lock?'正在連線…':'連線並繼續'}
 function showProfile(){
  if(!verified&&!hasSaved)return;
- if(!verified)$('connectionSummary').textContent='保留已保存的 Wi-Fi，完成后自动重连。';
+ if(!verified)$('connectionSummary').textContent='保留已儲存的 Wi-Fi，完成後自動重連。';
  step(2);
 }
 function networkReady(text){
@@ -258,8 +260,8 @@ function networkReady(text){
 async function scan(reset=true){
  if(scanning||busy||page!==1)return;
  clearTimeout(scanTimer);if(reset)scanRound=0;scanRound++;scanning=true;
- $('refresh').disabled=true;$('refresh').textContent='扫描中…';
- say('scanStatus','正在扫描附近的 2.4 GHz Wi-Fi…');
+ $('refresh').disabled=true;$('refresh').textContent='掃描中…';
+ say('scanStatus','正在掃描附近的 2.4 GHz Wi-Fi…');
  let retry=false;
  try{
   const list=await api('/api/networks');
@@ -267,46 +269,46 @@ async function scan(reset=true){
   if(!Array.isArray(list))throw new Error('invalid networks');
   if(list.length){
    const old=$('network').value,previous=$('network').selectedOptions[0];
-   $('network').replaceChildren(new Option('请选择 Wi-Fi',''));
-   for(const ap of list){const opt=new Option(ap.ssid+(ap.secure?'':'（无需密码）'),ap.ssid);opt.dataset.secure=String(ap.secure);$('network').add(opt)}
+   $('network').replaceChildren(new Option('請選擇 Wi-Fi',''));
+   for(const ap of list){const opt=new Option(ap.ssid+(ap.secure?'':'（無需密碼）'),ap.ssid);opt.dataset.secure=String(ap.secure);$('network').add(opt)}
    if(old){if(!list.some(ap=>ap.ssid===old)&&previous)$('network').add(previous);$('network').value=old}
-   say('scanStatus','已找到 '+list.length+' 个网络 · 仅支持 2.4 GHz');
+   say('scanStatus','已找到 '+list.length+' 個網路 · 僅支援 2.4 GHz');
   }else{
    retry=scanRound<10;
-   if(!$('network').value)$('network').replaceChildren(new Option(retry?'正在寻找网络…':'暂未找到网络，可刷新或手动输入',''));
-   say('scanStatus',retry?'正在等待扫描结果，列表会自动更新…':'暂未发现网络。可刷新列表，或手动输入 2.4 GHz 网络名称。');
+   if(!$('network').value)$('network').replaceChildren(new Option(retry?'正在尋找網路…':'暫未找到網路，可重新整理或手動輸入',''));
+   say('scanStatus',retry?'正在等待掃描結果，列表會自動更新…':'暫未發現網路。可重新整理列表，或手動輸入 2.4 GHz 網路名稱。');
   }
  }catch(e){
   retry=scanRound<3;
-  if(!$('network').value)$('network').replaceChildren(new Option('连接热点后重试，或手动输入',''));
-  say('scanStatus',retry?'正在重新读取网络列表…':'暂时无法读取列表。请确认仍连接设备热点，再点刷新。',true);
+  if(!$('network').value)$('network').replaceChildren(new Option('連接熱點後重試，或手動輸入',''));
+  say('scanStatus',retry?'正在重新讀取網路列表…':'暫時無法讀取列表。請確認仍連接裝置熱點，再點重新整理。',true);
  }finally{
-  scanning=false;$('refresh').disabled=busy;$('refresh').textContent='刷新列表';
+  scanning=false;$('refresh').disabled=busy;$('refresh').textContent='重新整理列表';
   if(retry&&!busy&&!manual&&page===1)scanTimer=setTimeout(()=>scan(false),1500);
  }
 }
 $('refresh').onclick=()=>scan();
-$('manualToggle').onclick=()=>{manual=!manual;$('manualField').hidden=!manual;$('manualToggle').setAttribute('aria-expanded',String(manual));$('manualToggle').textContent=manual?'返回附近的网络':'找不到网络？手动输入';$('network').disabled=manual;if(manual)$('ssid').focus()};
-$('network').onchange=()=>{const open=$('network').selectedOptions[0]?.dataset.secure==='false';$('passwordHelp').textContent=open?'开放网络，无需密码':'';if(open)$('password').value=''};
-$('showPassword').onclick=()=>{const visible=$('password').type==='password';$('password').type=visible?'text':'password';$('showPassword').textContent=visible?'隐藏':'显示';$('showPassword').setAttribute('aria-label',visible?'隐藏 Wi-Fi 密码':'显示 Wi-Fi 密码')};
-const connectionFailed='连接未成功。请检查密码、路由器是否开启，以及是否为 2.4 GHz 网络，然后重试。';
+$('manualToggle').onclick=()=>{manual=!manual;$('manualField').hidden=!manual;$('manualToggle').setAttribute('aria-expanded',String(manual));$('manualToggle').textContent=manual?'返回附近的網路':'找不到網路？手動輸入';$('network').disabled=manual;if(manual)$('ssid').focus()};
+$('network').onchange=()=>{const open=$('network').selectedOptions[0]?.dataset.secure==='false';$('passwordHelp').textContent=open?'開放網路，無需密碼':'';if(open)$('password').value=''};
+$('showPassword').onclick=()=>{const visible=$('password').type==='password';$('password').type=visible?'text':'password';$('showPassword').textContent=visible?'隱藏':'顯示';$('showPassword').setAttribute('aria-label',visible?'隱藏 Wi-Fi 密碼':'顯示 Wi-Fi 密碼')};
+const connectionFailed='連線未成功。請檢查密碼、路由器是否開啟，以及是否為 2.4 GHz 網路，然後重試。';
 async function poll(){
  polls++;
  try{
   const state=await api('/api/setup');
   if(state.finishing){step(3);return}
-  if(state.state==='connected'){networkReady('已连接 '+state.ssid);return}
+  if(state.state==='connected'){networkReady('已連線 '+state.ssid);return}
   if(state.state==='failed'||state.state==='idle'){
    lockNetwork(false);
-   say('networkStatus',state.state==='failed'?connectionFailed:'设备尚未开始连接。请确认手机连着设备热点，再点连接。',true);
+   say('networkStatus',state.state==='failed'?connectionFailed:'裝置尚未開始連線。請確認手機連著裝置熱點，再點連線。',true);
    return;
   }
-  say('networkStatus','正在连接'+(state.ssid?' '+state.ssid:' Wi-Fi')+'，请保持连接设备热点。');
- }catch{say('networkStatus','连接过程中热点可能短暂断开。请重新连接设备热点，此页面会继续检查。',true)}
+  say('networkStatus','正在連線'+(state.ssid?' '+state.ssid:' Wi-Fi')+'，請保持連接裝置熱點。');
+ }catch{say('networkStatus','連線過程中熱點可能短暫中斷。請重新連接裝置熱點，此頁面會繼續檢查。',true)}
  if(polls<180)pollTimer=setTimeout(poll,1500);
- else{lockNetwork(false);say('networkStatus','暂时联系不到设备。请连接设备热点后刷新页面，查看连接结果。',true)}
+ else{lockNetwork(false);say('networkStatus','暫時聯絡不到裝置。請連接裝置熱點後重新整理頁面，查看連線結果。',true)}
 }
-async function connect(saved=false){const ssid=manual?$('ssid').value:$('network').value,password=$('password').value;if(!saved){if(!ssid||bytes(ssid)>32){say('networkStatus','请选择 Wi-Fi，或输入不超过 32 字节的网络名称。',true);return}const n=bytes(password);if(n!==0&&(n<8||n>63)&&!/^[0-9a-fA-F]{64}$/.test(password)){say('networkStatus','Wi-Fi 密码通常为 8–63 字节，请检查后重试。',true);return}}clearTimeout(pollTimer);polls=0;verified=false;$('keepSaved').hidden=!hasSaved;lockNetwork(true);say('networkStatus','正在连接，稍后会自动进入个人资料。');try{await api('/api/connect',{...(saved?{saved:true,ssid:$('savedNetwork').value}:{ssid,password}),epoch:Math.floor(Date.now()/1000),tz_minutes:-new Date().getTimezoneOffset()});}catch(e){if(e.code&&e.code!=='busy'){lockNetwork(false);say('networkStatus',e.message,true);return}say('networkStatus','正在确认设备是否已收到请求，请保持热点连接。')}pollTimer=setTimeout(poll,1000)}
+async function connect(saved=false){const ssid=manual?$('ssid').value:$('network').value,password=$('password').value;if(!saved){if(!ssid||bytes(ssid)>32){say('networkStatus','請選擇 Wi-Fi，或輸入不超過 32 位元組的網路名稱。',true);return}const n=bytes(password);if(n!==0&&(n<8||n>63)&&!/^[0-9a-fA-F]{64}$/.test(password)){say('networkStatus','Wi-Fi 密碼通常為 8–63 位元組，請檢查後重試。',true);return}}clearTimeout(pollTimer);polls=0;verified=false;$('keepSaved').hidden=!hasSaved;lockNetwork(true);say('networkStatus','正在連線，稍後會自動進入個人資料。');try{await api('/api/connect',{...(saved?{saved:true,ssid:$('savedNetwork').value}:{ssid,password}),epoch:Math.floor(Date.now()/1000),tz_minutes:-new Date().getTimezoneOffset()});}catch(e){if(e.code&&e.code!=='busy'){lockNetwork(false);say('networkStatus',e.message,true);return}say('networkStatus','正在確認裝置是否已收到請求，請保持熱點連線。')}pollTimer=setTimeout(poll,1000)}
 $('connect').onclick=()=>connect();$('reuse').onclick=()=>connect(true);$('keepSaved').onclick=showProfile;
 $('back').onclick=()=>{
  cancelLocation();step(1);
@@ -319,9 +321,9 @@ function lockMuse(){for(const id of ['saveMuse','useSavedMuse','retryMuse','muse
 function applyMuseConfig(m,restore=false){
  if(typeof m.token_set!=='boolean'||typeof m.paired!=='boolean'||typeof m.proxy_host!=='string'||!Number.isInteger(m.proxy_port))throw new Error('invalid Muse configuration');
  museConfigured=m.token_set;musePaired=m.paired;savedMuseHost=m.proxy_host;savedMusePort=m.proxy_port;museLoaded=true;
- $('museState').textContent=musePaired?'已配对':museConfigured?'已保存，待配对':'可选配置';
- $('museSaved').textContent=(museConfigured?'Token 已保存，无需重新填写':'尚未保存 Token')+' · '+(savedMuseHost?'电脑代理 '+savedMuseHost+':'+savedMusePort:'直连，不使用电脑代理');
- $('museToken').placeholder=museConfigured?'已保存，留空沿用；填写新 Token 可更换':'mgst_…';
+ $('museState').textContent=musePaired?'已配對':museConfigured?'已儲存，待配對':'選用設定';
+ $('museSaved').textContent=(museConfigured?'Token 已儲存，無需重新填寫':'尚未儲存 Token')+' · '+(savedMuseHost?'電腦代理 '+savedMuseHost+':'+savedMusePort:'直連，不使用電腦代理');
+ $('museToken').placeholder=museConfigured?'已儲存，留空沿用；填寫新 Token 可更換':'mgst_…';
  $('useSavedMuse').hidden=!museConfigured;$('retryMuse').hidden=true;
  if(restore||!museProxyEdited){$('museProxyHost').value=savedMuseHost;$('museProxyPort').value=savedMusePort||'';museProxyEdited=false}
 }
@@ -331,32 +333,32 @@ function pendingMuseConfig(){
  return !!$('museToken').value.trim() || (museLoaded && (host!==savedMuseHost || port!==savedMusePort)) || (!museLoaded && !!host);
 }
 async function saveMuseConfig(onlyPending=false){
- if(museSaving)throw new Error('Muse 配置正在保存，请稍等后再完成设置。');
+ if(museSaving)throw new Error('Muse 設定正在儲存，請稍候再完成設定。');
  if(onlyPending&&!pendingMuseConfig())return;
  if(museLoading)await museLoading;
- if(!museLoaded&&!await loadMuse())throw new Error('请先重新读取已保存的 Muse 配置，再保存。');
- if(museSaving)throw new Error('Muse 配置正在保存，请稍等后再完成设置。');
+ if(!museLoaded&&!await loadMuse())throw new Error('請先重新讀取已儲存的 Muse 設定，再儲存。');
+ if(museSaving)throw new Error('Muse 設定正在儲存，請稍候再完成設定。');
  const token=$('museToken').value.trim(),host=$('museProxyHost').value.trim(),port=host?Number($('museProxyPort').value):0;
- if(token&&!/^mgst_[!-~]{7,58}$/.test(token))throw new Error('请填写官方发放的 mgst_ 开头 SDK Token。');
- if(!token&&!museConfigured)throw new Error('首次使用 Muse 请填写 SDK Token。');
- if(host&&(!/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host)||host.split('.').some(n=>Number(n)>255)||Number(host.split('.')[0])===127||Number(host.split('.')[0])===0||Number(host.split('.')[0])>=224||Number(host.split('.').at(-1))===255||!Number.isInteger(port)||port<1||port>65535))throw new Error('请填写电脑局域网 IPv4 地址和有效端口。');
+ if(token&&!/^mgst_[!-~]{7,58}$/.test(token))throw new Error('請填寫官方發放的 mgst_ 開頭 SDK Token。');
+ if(!token&&!museConfigured)throw new Error('首次使用 Muse 請填寫 SDK Token。');
+ if(host&&(!/^(?:\d{1,3}\.){3}\d{1,3}$/.test(host)||host.split('.').some(n=>Number(n)>255)||Number(host.split('.')[0])===127||Number(host.split('.')[0])===0||Number(host.split('.')[0])>=224||Number(host.split('.').at(-1))===255||!Number.isInteger(port)||port<1||port>65535))throw new Error('請填寫電腦區域網路 IPv4 位址與有效連接埠。');
  museSaving=true;lockMuse();
  try{
   const config={proxy_host:host,proxy_port:port};if(token)config.sdk_token=token;
   const m=await api('/api/muse',config);applyMuseConfig(m,true);$('museToken').value='';
-  say('museStatus',musePaired?'已保存。重新进入设备 Muse，按确定键重试连接。':'已保存。完成本页设置后，在手机 Muse 添加设备。');
+  say('museStatus',musePaired?'已儲存。重新進入裝置 Muse，按確定鍵重試連線。':'已儲存。完成本頁設定後，在手機 Muse 新增裝置。');
  }finally{museSaving=false;lockMuse()}
 }
-$('saveMuse').onclick=async()=>{try{await saveMuseConfig()}catch(e){say('museStatus',e.code==='muse_active'?'请先退出设备上的 Muse 应用，再保存配置。':e.message,true)}};
+$('saveMuse').onclick=async()=>{try{await saveMuseConfig()}catch(e){say('museStatus',e.code==='muse_active'?'請先離開裝置上的 Muse 應用，再儲存設定。':e.message,true)}};
 function loadMuse(restore=false){
  if(museSaving)return Promise.resolve(false);
  if(museLoading)return museLoading;
  museLoading=(async()=>{try{
   const m=await api('/api/muse');applyMuseConfig(m,restore);if(restore)$('museToken').value='';
-  say('museStatus',restore?'已恢复设备中保存的配置，无需重新输入 Token。':'');return true;
+  say('museStatus',restore?'已恢復裝置中儲存的設定，無需重新輸入 Token。':'');return true;
  }catch(e){
-  if(!museLoaded){$('museState').textContent='待读取';$('museSaved').textContent='尚未读取到设备配置，请重试。'}
-  $('retryMuse').hidden=false;say('museStatus','读取失败，设备中已保存的配置不会被清除。请重新读取。',true);return false;
+  if(!museLoaded){$('museState').textContent='待讀取';$('museSaved').textContent='尚未讀取到裝置設定，請重試。'}
+  $('retryMuse').hidden=false;say('museStatus','讀取失敗，裝置中已儲存的設定不會被清除。請重新讀取。',true);return false;
  }finally{museLoading=null;lockMuse()}})();
  lockMuse();return museLoading;
 }
@@ -519,7 +521,7 @@ function setPortraitTexture(value){
 $('portraitBrightness').oninput=()=>schedulePreview(80);$('portraitBrightness').onchange=previewPortrait;
 $('portraitColor').oninput=()=>schedulePreview(80);$('portraitColor').onchange=previewPortrait;
 $('portraitBackground').onchange=previewPortrait;
-async function imageFile(input){const file=input.files[0];if(!file)return null;if(!file.size)throw new Error('图片文件为空，请重新选择。');if(file.size>20*1024*1024)throw new Error('图片超过 20 MB，请选择较小的图片。');const url=URL.createObjectURL(file);let timer;imageLoading++;try{const img=new Image();await new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(new Error('读取图片超时，请将图片保存到手机本地后重试。')),15000);img.onload=resolve;img.onerror=()=>reject(new Error('无法读取图片，请换一张 JPEG 或 PNG 图片。'));img.src=url});if(!img.naturalWidth||!img.naturalHeight)throw new Error('图片尺寸无效，请重新选择。');return img}catch(e){URL.revokeObjectURL(url);throw e}finally{clearTimeout(timer);imageLoading--}}
+async function imageFile(input){const file=input.files[0];if(!file)return null;if(!file.size)throw new Error('圖片檔案為空，請重新選擇。');if(file.size>20*1024*1024)throw new Error('圖片超過 20 MB，請選擇較小的圖片。');const url=URL.createObjectURL(file);let timer;imageLoading++;try{const img=new Image();await new Promise((resolve,reject)=>{timer=setTimeout(()=>reject(new Error('讀取圖片逾時，請將圖片儲存到手機本機後重試。')),15000);img.onload=resolve;img.onerror=()=>reject(new Error('無法讀取圖片，請換一張 JPEG 或 PNG 圖片。'));img.src=url});if(!img.naturalWidth||!img.naturalHeight)throw new Error('圖片尺寸無效，請重新選擇。');return img}catch(e){URL.revokeObjectURL(url);throw e}finally{clearTimeout(timer);imageLoading--}}
 for(const [i,elId] of ['portraitTextureDot','portraitTextureFlat','portraitTextureHybrid'].entries()){const el=$(elId);if(el)el.onchange=()=>{if(el.checked)setPortraitTexture(i+1)}}
 function clearPreviewTimer(){if(previewTimer){clearTimeout(previewTimer);previewTimer=null}}
 function schedulePreview(delay){if(!portrait)return;clearPreviewTimer();$('binc')?.classList?.toggle('is-pending',true);previewTimer=setTimeout(()=>{previewTimer=null;previewPortrait()},delay)}
@@ -531,7 +533,7 @@ function preparePortraitSource(img){
  g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,0,0,w,h);
  portraitSource=c;portraitSourceScale=w/img.naturalWidth;
 }
-async function selectPortrait(input){say('avatarStatus','正在读取图片…');try{const img=await imageFile(input);if(!img){say('avatarStatus',portrait?'已保留之前选择的人像。':'未选择图片。');return}if(portrait)URL.revokeObjectURL(portrait.src);portrait=img;preparePortraitSource(img);$('pv')._b=0;$('pv').src=img.src;base=Math.max(VP.w/img.naturalWidth,VP.h/img.naturalHeight);zoom=1;$('zm').value=100;syncStepSliders();ox=(VP.w-img.naturalWidth*base)/2;oy=(VP.h-img.naturalHeight*base)/2;clamp();previewPortrait();$('photoTools').hidden=false;say('avatarStatus','已选择，将在完成设置时保存。')}catch(e){input.value='';say('avatarStatus',e.message,true)}}
+async function selectPortrait(input){say('avatarStatus','正在讀取圖片…');try{const img=await imageFile(input);if(!img){say('avatarStatus',portrait?'已保留之前選擇的人像。':'未選擇圖片。');return}if(portrait)URL.revokeObjectURL(portrait.src);portrait=img;preparePortraitSource(img);$('pv')._b=0;$('pv').src=img.src;base=Math.max(VP.w/img.naturalWidth,VP.h/img.naturalHeight);zoom=1;$('zm').value=100;syncStepSliders();ox=(VP.w-img.naturalWidth*base)/2;oy=(VP.h-img.naturalHeight*base)/2;clamp();previewPortrait();$('photoTools').hidden=false;say('avatarStatus','已選擇，將在完成設定時儲存。')}catch(e){input.value='';say('avatarStatus',e.message,true)}}
 function applyZoom(nextZoom,fx=VP.w/2,fy=VP.h/2){if(!portrait)return;const z=Math.max(1,Math.min(4,nextZoom));ox=fx-(fx-ox)*z/zoom;oy=fy-(fy-oy)*z/zoom;zoom=z;clamp()}
 $('zm').oninput=()=>{if(!portrait)return;applyZoom(Number($('zm').value)/100);schedulePreview(130)};
 $('zm').onchange=()=>{if(portrait)previewPortrait()};
@@ -555,28 +557,28 @@ for(const id of ['zm','portraitBrightness','portraitColor'])bindStepSlider(id);
 function syncStepSliders(){for(const id of ['zm','portraitBrightness','portraitColor']){const num=$(id+'Value');if(num)num.value=$(id).value}}
 function drawShare(){const c=$('sharec'),g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,240,320);const scale=Math.min(240/shareImg.naturalWidth,320/shareImg.naturalHeight),w=Math.round(shareImg.naturalWidth*scale),h=Math.round(shareImg.naturalHeight*scale);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(shareImg,Math.floor((240-w)/2),Math.floor((320-h)/2),w,h)}
 function cardUrl(slot){return '/api/share?slot='+slot+'&t='+encodeURIComponent(window.__T||'')}
-function galleryUsage(){const total=cards.reduce((n,c)=>n+c.bytes,0);$('shareState').textContent=cards.length+' / '+CARD_MAX+' 张';$('cardUsage').textContent='已选 '+cards.length+' / '+CARD_MAX+' 张 · '+(total/1024).toFixed(1)+' / 144 KB'+(cardStorage?' · 设备剩余约 '+Math.floor(cardStorage.storage_free/1024)+' KB':'');}
-function renderCards(){$('sharePickLabel').textContent=cards.length===CARD_MAX?'图片已满，可移除或替换':'一次添加多张图片（还可添加 '+(CARD_MAX-cards.length)+' 张）';const list=$('cardList');list.replaceChildren();galleryUsage();if(!cards.length){const empty=document.createElement('p');empty.className='card-empty';empty.textContent='还没有名片图片。可以添加微信名片、联系方式或其它展示图片。';list.appendChild(empty)}for(const [i,card] of cards.entries()){const row=document.createElement('div');row.className='card-row';const img=document.createElement('img');img.className='card-thumb';img.alt='名片图片 '+(i+1);img.src=card.preview||cardUrl(card.slot);const meta=document.createElement('div');meta.className='card-meta';const title=document.createElement('p');title.textContent='第 '+(i+1)+' 张 · '+(card.bytes/1024).toFixed(1)+' KB'+(card.blob?' · 待保存':'');const actions=document.createElement('div');actions.className='card-actions';for(const [label,action,disabled] of [['替换',()=>chooseReplacement(card.slot),false],['上移',()=>moveCard(i,-1),i===0],['下移',()=>moveCard(i,1),i===cards.length-1],['移除',()=>removeCard(i),false]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',label+'第 '+(i+1)+' 张图片');button.disabled=disabled||cardBusy||$('save').disabled;if(label==='移除')button.className='remove';button.onclick=action;actions.appendChild(button)}meta.appendChild(title);meta.appendChild(actions);row.appendChild(img);row.appendChild(meta);list.appendChild(row)}}
-function chooseReplacement(slot){if(cardBusy||$('save').disabled)return;replaceSlot=slot;$('shareReplace').value='';$('shareReplace').click();say('shareStatus','请选择 1 张图片替换当前图片；批量添加请使用上面的多选入口。')}
-function moveCard(i,delta){if(cardBusy||$('save').disabled||i+delta<0||i+delta>=cards.length)return;[cards[i],cards[i+delta]]=[cards[i+delta],cards[i]];cardsDirty=true;renderCards();say('shareStatus','顺序已调整，将在完成设置时保存。')}
-function removeCard(i){if(cardBusy||$('save').disabled)return;const [card]=cards.splice(i,1);if(card.preview)URL.revokeObjectURL(card.preview);cardsDirty=true;renderCards();say('shareStatus','已从待保存列表移除。点击完成设置后生效。')}
+function galleryUsage(){const total=cards.reduce((n,c)=>n+c.bytes,0);$('shareState').textContent=cards.length+' / '+CARD_MAX+' 張';$('cardUsage').textContent='已選 '+cards.length+' / '+CARD_MAX+' 張 · '+(total/1024).toFixed(1)+' / 144 KB'+(cardStorage?' · 裝置剩餘約 '+Math.floor(cardStorage.storage_free/1024)+' KB':'');}
+function renderCards(){$('sharePickLabel').textContent=cards.length===CARD_MAX?'圖片已滿，可移除或替換':'一次新增多張圖片（還可新增 '+(CARD_MAX-cards.length)+' 張）';const list=$('cardList');list.replaceChildren();galleryUsage();if(!cards.length){const empty=document.createElement('p');empty.className='card-empty';empty.textContent='還沒有名片圖片。可以新增聯絡方式、社群條碼或其他展示圖片。';list.appendChild(empty)}for(const [i,card] of cards.entries()){const row=document.createElement('div');row.className='card-row';const img=document.createElement('img');img.className='card-thumb';img.alt='名片圖片 '+(i+1);img.src=card.preview||cardUrl(card.slot);const meta=document.createElement('div');meta.className='card-meta';const title=document.createElement('p');title.textContent='第 '+(i+1)+' 張 · '+(card.bytes/1024).toFixed(1)+' KB'+(card.blob?' · 待儲存':'');const actions=document.createElement('div');actions.className='card-actions';for(const [label,action,disabled] of [['替換',()=>chooseReplacement(card.slot),false],['上移',()=>moveCard(i,-1),i===0],['下移',()=>moveCard(i,1),i===cards.length-1],['移除',()=>removeCard(i),false]]){const button=document.createElement('button');button.type='button';button.textContent=label;button.setAttribute('aria-label',label+'第 '+(i+1)+' 張圖片');button.disabled=disabled||cardBusy||$('save').disabled;if(label==='移除')button.className='remove';button.onclick=action;actions.appendChild(button)}meta.appendChild(title);meta.appendChild(actions);row.appendChild(img);row.appendChild(meta);list.appendChild(row)}}
+function chooseReplacement(slot){if(cardBusy||$('save').disabled)return;replaceSlot=slot;$('shareReplace').value='';$('shareReplace').click();say('shareStatus','請選擇 1 張圖片替換目前圖片；批次新增請使用上方的多選入口。')}
+function moveCard(i,delta){if(cardBusy||$('save').disabled||i+delta<0||i+delta>=cards.length)return;[cards[i],cards[i+delta]]=[cards[i+delta],cards[i]];cardsDirty=true;renderCards();say('shareStatus','順序已調整，將在完成設定時儲存。')}
+function removeCard(i){if(cardBusy||$('save').disabled)return;const [card]=cards.splice(i,1);if(card.preview)URL.revokeObjectURL(card.preview);cardsDirty=true;renderCards();say('shareStatus','已從待儲存列表移除。點按完成設定後生效。')}
 async function selectShare(input){
  if(cardBusy||$('save').disabled)return;
- if(!cardsReady){say('shareStatus','请先读取设备图片列表，刷新页面后重试。',true);return}
+ if(!cardsReady){say('shareStatus','請先讀取裝置圖片列表，重新整理頁面後重試。',true);return}
  const files=Array.from(input.files||[]);
- if(!files.length){say('shareStatus',cards.length?'已保留之前选择的名片。':'未收到图片，请重试；若仍无效，请在 Safari 打开 http://192.168.4.1 后选择手机本地的 JPEG 或 PNG 图片。',!cards.length);return}
+ if(!files.length){say('shareStatus',cards.length?'已保留之前選擇的名片。':'未收到圖片，請重試；若仍無效，請在 Safari 開啟 http://192.168.4.1 後選擇手機本機的 JPEG 或 PNG 圖片。',!cards.length);return}
  const replacement=input===$('shareReplace')?replaceSlot:null;replaceSlot=null;
- if(replacement!==null&&files.length!==1){say('shareStatus','替换时请只选择 1 张图片。',true);return}
- if(replacement===null&&cards.length+files.length>CARD_MAX){say('shareStatus','最多保存 6 张图片，请减少选择数量或先移除图片。',true);return}
+ if(replacement!==null&&files.length!==1){say('shareStatus','替換時請只選擇 1 張圖片。',true);return}
+ if(replacement===null&&cards.length+files.length>CARD_MAX){say('shareStatus','最多儲存 6 張圖片，請減少選擇數量或先移除圖片。',true);return}
  cardBusy=true;renderCards();
  try{
   for(const [i,file] of files.entries()){
    const position=(i+1)+' / '+files.length;
-   say('shareStatus','正在读取 '+position+' 张…');
-   if(file.type&&!file.type.startsWith('image/'))throw new Error('请选择 JPEG、PNG 或 WebP 图片，不支持文档或视频。');
+   say('shareStatus','正在讀取第 '+position+' 張…');
+   if(file.type&&!file.type.startsWith('image/'))throw new Error('請選擇 JPEG、PNG 或 WebP 圖片，不支援文件或影片。');
    shareImg=await imageFile({files:[file]});
    try{
-    drawShare();say('shareStatus','正在压缩 '+position+' 张…');
+    drawShare();say('shareStatus','正在壓縮第 '+position+' 張…');
     const blob=await shareBlob();
     const slot=replacement===null?Array.from({length:CARD_MAX},(_,n)=>n).find(n=>!cards.some(c=>c.slot===n)):replacement;
     const at=cards.findIndex(c=>c.slot===slot),card={slot,blob,bytes:blob.size,preview:URL.createObjectURL(blob)};
@@ -584,39 +586,39 @@ async function selectShare(input){
     cardsDirty=true;$('sharec').hidden=false;
    }finally{if(shareImg)URL.revokeObjectURL(shareImg.src);shareImg=null}
   }
-  say('shareStatus','已选择并压缩，将在完成设置时保存。');
- }catch(e){say('shareStatus',e.message+' 已成功压缩的图片会保留。',true)}
+  say('shareStatus','已選擇並壓縮，將在完成設定時儲存。');
+ }catch(e){say('shareStatus',e.message+' 已成功壓縮的圖片會保留。',true)}
  finally{cardBusy=false;renderCards()}
 }
-async function loadCards(){try{const data=await api('/api/cards');if(!Array.isArray(data.images)||data.images.length>CARD_MAX||data.images.some(c=>!Number.isInteger(c.slot)||c.slot<0||c.slot>=CARD_MAX||!Number.isInteger(c.bytes)||c.bytes<0||c.bytes>CARD_BYTES)||new Set(data.images.map(c=>c.slot)).size!==data.images.length)throw new Error('invalid gallery');if(cards.some(c=>c.preview))for(const c of cards)if(c.preview)URL.revokeObjectURL(c.preview);cards=data.images.map(c=>({slot:c.slot,bytes:c.bytes,blob:null,preview:null}));cardStorage=data;cardsDirty=false;cardsReady=true;renderCards()}catch(e){cardsReady=false;say('shareStatus','无法读取图片列表，请刷新重试；已有图片不会被改动。',true)}}
-async function saveCards(){if(!cardsDirty)return;if(!cardsReady)throw new Error('图片列表未读取，请刷新后重试。');for(const [i,card] of cards.entries())if(card.blob){say('saveStatus','正在保存名片 '+(i+1)+' / '+cards.length+'…');await api('/api/share?slot='+card.slot,card.blob);card.blob=null;}await api('/api/cards',{order:cards.map(c=>c.slot)});cardsDirty=false;for(const c of cards){if(c.preview)URL.revokeObjectURL(c.preview);c.preview=null;}renderCards()}
+async function loadCards(){try{const data=await api('/api/cards');if(!Array.isArray(data.images)||data.images.length>CARD_MAX||data.images.some(c=>!Number.isInteger(c.slot)||c.slot<0||c.slot>=CARD_MAX||!Number.isInteger(c.bytes)||c.bytes<0||c.bytes>CARD_BYTES)||new Set(data.images.map(c=>c.slot)).size!==data.images.length)throw new Error('invalid gallery');if(cards.some(c=>c.preview))for(const c of cards)if(c.preview)URL.revokeObjectURL(c.preview);cards=data.images.map(c=>({slot:c.slot,bytes:c.bytes,blob:null,preview:null}));cardStorage=data;cardsDirty=false;cardsReady=true;renderCards()}catch(e){cardsReady=false;say('shareStatus','無法讀取圖片列表，請重新整理重試；已有圖片不會被更動。',true)}}
+async function saveCards(){if(!cardsDirty)return;if(!cardsReady)throw new Error('圖片列表未讀取，請重新整理後重試。');for(const [i,card] of cards.entries())if(card.blob){say('saveStatus','正在儲存名片 '+(i+1)+' / '+cards.length+'…');await api('/api/share?slot='+card.slot,card.blob);card.blob=null;}await api('/api/cards',{order:cards.map(c=>c.slot)});cardsDirty=false;for(const c of cards){if(c.preview)URL.revokeObjectURL(c.preview);c.preview=null;}renderCards()}
 
 // Keep file inputs native: deferred .click() can lose the user gesture, and
 // showPicker() is not available in every browser used on the device's HTTP AP.
 // No accept filter on the fallback lets phones use their document provider
 // when the image/gallery provider cannot open. Both paths decode an image.
-for(const [id,status,select,selected] of [['file','avatarStatus',selectPortrait,()=>portrait],['fileFallback','avatarStatus',selectPortrait,()=>portrait],['shareFile','shareStatus',selectShare,()=>cards.length],['shareFileFallback','shareStatus',selectShare,()=>cards.length],['shareReplace','shareStatus',selectShare,()=>cards.length]]){const input=$(id);input.onclick=()=>{if(id.startsWith('share')){if(cardBusy||$('save').disabled)return;input.value=''}if(id==='shareFile'||id==='shareFileFallback'){replaceSlot=null;say(status,'正在打开多选入口，可长按图片后勾选多张。若相册只能单选，请改用文件多选。')}else say(status,id==='shareReplace'?'正在选择替换图片（单张）。':'正在打开选择器。若没有弹出，请展开“从文件选择”使用备用入口。')};input.onchange=()=>select(input);input.oncancel=()=>{if(id.startsWith('share'))replaceSlot=null;say(status,selected()?'已保留之前选择的图片。':'未选择图片，可重试或使用备用入口。')}}
+for(const [id,status,select,selected] of [['file','avatarStatus',selectPortrait,()=>portrait],['fileFallback','avatarStatus',selectPortrait,()=>portrait],['shareFile','shareStatus',selectShare,()=>cards.length],['shareFileFallback','shareStatus',selectShare,()=>cards.length],['shareReplace','shareStatus',selectShare,()=>cards.length]]){const input=$(id);input.onclick=()=>{if(id.startsWith('share')){if(cardBusy||$('save').disabled)return;input.value=''}if(id==='shareFile'||id==='shareFileFallback'){replaceSlot=null;say(status,'正在開啟多選入口，可長按圖片後勾選多張。若相簿只能單選，請改用檔案多選。')}else say(status,id==='shareReplace'?'正在選擇替換圖片（單張）。':'正在開啟選擇器。若沒有彈出，請展開「從檔案選擇」使用備用入口。')};input.onchange=()=>select(input);input.oncancel=()=>{if(id.startsWith('share'))replaceSlot=null;say(status,selected()?'已保留之前選擇的圖片。':'未選擇圖片，可重試或使用備用入口。')}}
 async function shareBlob(){
  for(const quality of [.86,.78,.68,.58,.48,.38,.28]){
   const blob=await new Promise((resolve,reject)=>{
-   const timer=setTimeout(()=>reject(new Error('图片压缩超时，请重新选择；若仍无效，请在 Safari 打开 http://192.168.4.1 后重试。')),10000);
-   try{$('sharec').toBlob(value=>{clearTimeout(timer);resolve(value)},'image/jpeg',quality)}catch(e){clearTimeout(timer);reject(new Error('无法压缩图片，请换一张本地 JPEG 或 PNG 图片。'))}
+   const timer=setTimeout(()=>reject(new Error('圖片壓縮逾時，請重新選擇；若仍無效，請在 Safari 開啟 http://192.168.4.1 後重試。')),10000);
+   try{$('sharec').toBlob(value=>{clearTimeout(timer);resolve(value)},'image/jpeg',quality)}catch(e){clearTimeout(timer);reject(new Error('無法壓縮圖片，請換一張本機 JPEG 或 PNG 圖片。'))}
   });
-  if(!blob||!blob.size)throw new Error('图片压缩失败，请换一张本地 JPEG 或 PNG 图片。');
-  if(blob.type!=='image/jpeg')throw new Error('浏览器未能生成 JPEG 图片，请在 Safari 打开 http://192.168.4.1 后重试。');
+  if(!blob||!blob.size)throw new Error('圖片壓縮失敗，請換一張本機 JPEG 或 PNG 圖片。');
+  if(blob.type!=='image/jpeg')throw new Error('瀏覽器未能產生 JPEG 圖片，請在 Safari 開啟 http://192.168.4.1 後重試。');
   if(blob.size<=CARD_BYTES)return blob;
  }
- throw new Error('名片图片过于复杂，压缩后仍较大，请换一张图片。');
+ throw new Error('名片圖片過於複雜，壓縮後仍較大，請換一張圖片。');
 }
-async function save(){if(imageLoading||cardBusy){say('saveStatus','图片还在读取，请稍等。',true);return}if(!verified&&!hasSaved){step(1);say('networkStatus','请先连接 Wi-Fi。',true);return}let selected;try{selected=selectedCityProfile()}catch(e){say('saveStatus',e.message,true);return}const profile={name:$('name').value,signature:$('sig').value,address:loadedProfile.address||'',...selected};for(const [key,max] of [['name',31],['signature',95],['address',127],['city',47],['region',31],['radio_city',47],['lat',15],['lon',15]])if(bytes(profile[key])>max){say('saveStatus','有一项内容过长，请缩短后再保存。',true);return}$('save').disabled=true;$('back').disabled=true;try{renderCards();if(pendingMuseConfig()){say('saveStatus','正在保存 Muse 配置…');await saveMuseConfig(true)}say('saveStatus','正在保存个人资料…');await api('/api/profile',profile);if(portrait){say('saveStatus','正在保存人像…');await api('/api/avatar',portraitPacked())}await saveCards();say('saveStatus','正在完成设置…');await api('/api/finish',{});$('doneName').textContent=profile.name||'AI 护照';$('doneSummary').textContent='个人资料'+(portrait?'、人像':'')+(cards.length?'、'+cards.length+' 张彩色名片':'')+'已保存';step(3)}catch(e){
+async function save(){if(imageLoading||cardBusy){say('saveStatus','圖片還在讀取，請稍候。',true);return}if(!verified&&!hasSaved){step(1);say('networkStatus','請先連接 Wi-Fi。',true);return}let selected;try{selected=selectedCityProfile()}catch(e){say('saveStatus',e.message,true);return}const profile={name:$('name').value,signature:$('sig').value,address:loadedProfile.address||'',...selected};for(const [key,max] of [['name',31],['signature',95],['address',127],['city',47],['region',31],['radio_city',47],['lat',15],['lon',15]])if(bytes(profile[key])>max){say('saveStatus','有一項內容過長，請縮短後再儲存。',true);return}$('save').disabled=true;$('back').disabled=true;try{renderCards();if(pendingMuseConfig()){say('saveStatus','正在儲存 Muse 設定…');await saveMuseConfig(true)}say('saveStatus','正在儲存個人資料…');await api('/api/profile',profile);if(portrait){say('saveStatus','正在儲存人像…');await api('/api/avatar',portraitPacked())}await saveCards();say('saveStatus','正在完成設定…');await api('/api/finish',{});$('doneName').textContent=profile.name||'AI 護照';$('doneSummary').textContent='個人資料'+(portrait?'、人像':'')+(cards.length?'、'+cards.length+' 張彩色名片':'')+'已儲存';step(3)}catch(e){
  const message=e.path==='/api/finish'&&!e.code
-  ? '未收到完成确认。如果设备已回到首页，请查看资料。如果仍在手机设置页，请重连设备热点后再保存。'
-  : e.message+' 尚未完成的内容可再次保存。';
+  ? '未收到完成確認。如果裝置已回到首頁，請查看資料。如果仍在手機設定頁，請重連裝置熱點後再儲存。'
+  : e.message+' 尚未完成的內容可再次儲存。';
  say('saveStatus',message,true);
 }finally{$('save').disabled=false;$('back').disabled=false;renderCards()}}
 $('save').onclick=()=>{cancelLocation();return save()};
 async function load(){
- $('retryLoad').hidden=true;say('loadStatus','正在读取设备设置…');
+ $('retryLoad').hidden=true;say('loadStatus','正在讀取裝置設定…');
  try{
   const [profile,state]=await Promise.all([api('/api/profile'),api('/api/setup')]);
   if(state.finishing){step(3);return}
@@ -627,25 +629,25 @@ async function load(){
    portraitStyles=profile.portrait_styles.filter(style=>style&&Number.isInteger(style.id)&&style.id>=0&&style.id<16&&typeof style.label==='string'&&style.label&&Array.isArray(style.palette)&&style.palette.length===4&&style.palette.every(Number.isInteger));
   }
   renderPortraitStyles();setPortraitStyle(portraitStyle);restoreCity(profile);
-  $('avatarState').textContent=profile.avatar?'已有，可替换':'可稍后上传';await loadCards();
+  $('avatarState').textContent=profile.avatar?'已有，可替換':'可稍後上傳';await loadCards();
   verified=false;hasSaved=state.saved_network;
   $('reuse').hidden=!hasSaved;$('keepSaved').hidden=!hasSaved;$('savedField').hidden=!hasSaved;
   const selected=$('savedNetwork').value;
-  $('savedNetwork').replaceChildren(new Option('自动选择附近已保存的网络',''));
+  $('savedNetwork').replaceChildren(new Option('自動選擇附近已儲存的網路',''));
   for(const name of state.saved_networks||[])$('savedNetwork').add(new Option(name,name));
   if((state.saved_networks||[]).includes(selected))$('savedNetwork').value=selected;
   lockNetwork(false);say('networkStatus','');
-  if(state.state==='connected'){networkReady('已连接 '+state.ssid);return}
+  if(state.state==='connected'){networkReady('已連線 '+state.ssid);return}
   if(state.state==='idle'&&hasSaved){showProfile();return}
   step(1);
   if(state.state==='connecting'){
-   lockNetwork(true);say('networkStatus','设备正在连接 Wi-Fi，请保持连接设备热点。');
+   lockNetwork(true);say('networkStatus','裝置正在連接 Wi-Fi，請保持連接裝置熱點。');
    polls=0;pollTimer=setTimeout(poll,1000);return;
   }
   if(state.state==='failed')say('networkStatus',connectionFailed,true);
   await scan();
  }catch(e){
-  say('loadStatus',e.code==='unauthorized'?e.message:'无法读取设备设置。请重新连接设备热点，再点“重新读取”。',true);
+  say('loadStatus',e.code==='unauthorized'?e.message:'無法讀取裝置設定。請重新連接裝置熱點，再點「重新讀取」。',true);
   $('retryLoad').hidden=e.code==='unauthorized';
  }
 }
@@ -659,7 +661,7 @@ $('copyVoiceTutorial').onclick=async()=>{
   try{copied=document.execCommand('copy')}catch(e){}
  }
  link.hidden=copied;
- say('voiceCopyStatus',copied?'教程链接已复制，请在电脑打开。':'请长按链接复制，再在电脑打开。');
+ say('voiceCopyStatus',copied?'教學連結已複製，請在電腦開啟。':'請長按連結複製，再在電腦開啟。');
  if(!copied){link.focus();link.select();link.setSelectionRange(0,url.length)}
 };
 load().finally(()=>loadMuse());

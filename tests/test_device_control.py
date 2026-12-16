@@ -40,8 +40,8 @@ void ui_sfx_set_enabled(bool enabled){mock_key_sound=enabled;}
 void ui_theme_set(ui_theme_t t){applied_theme=t;}
 ui_theme_t ui_theme_get(void){return applied_theme;}
 const char *ui_theme_name(ui_theme_t t){
-    static const char *const names[]={"经典绿","旅行仪器","像素白","霓虹黑","曜石工坊"};
-    return t<UI_THEME_COUNT?names[t]:"经典绿";
+    static const char *const names[]={"經典綠","旅行儀器","像素白","霓虹黑","曜石工坊"};
+    return t<UI_THEME_COUNT?names[t]:"經典綠";
 }
 }
 static void bsp_display_set_master_brightness(uint8_t value){master_brightness=value;}

@@ -26,10 +26,10 @@ int main() {
     assert(!start_voice_transport()); assert((calls==std::vector<int>{1,2,3,4}));
     calls.clear(); audio_result=0;
     assert(start_voice_transport()); assert((calls==std::vector<int>{1,2}));
-    assert(!strcmp(voice_error_detail("REPLY OUT OF MEMORY"),"接收内存不足，请返回重试"));
-    assert(!strcmp(voice_error_detail("OUT OF MEMORY"),"录音内存不足，松开上键后重试"));
-    assert(!strcmp(voice_error_detail("REPLY EVENT TOO LARGE"),"回复数据过大，请在手机查看"));
-    assert(!strcmp(voice_error_detail("REPLY BUFFER LIMIT - TRY AGAIN"),"回复缓存已满，请在手机查看"));
+    assert(!strcmp(voice_error_detail("REPLY OUT OF MEMORY"),"接收記憶體不足，請返回重試"));
+    assert(!strcmp(voice_error_detail("OUT OF MEMORY"),"錄音記憶體不足，放開上鍵後重試"));
+    assert(!strcmp(voice_error_detail("REPLY EVENT TOO LARGE"),"回覆資料過大，請在手機查看"));
+    assert(!strcmp(voice_error_detail("REPLY BUFFER LIMIT - TRY AGAIN"),"回覆快取已滿，請在手機查看"));
 }
 '''
 with tempfile.TemporaryDirectory() as temp:

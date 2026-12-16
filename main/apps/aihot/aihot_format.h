@@ -113,7 +113,7 @@ struct HotCollector {
             if (!is(path, "items[]")) return;
             if (c.title[0] && c.out.entries < c.limit) {
                 char line[kTitleBytes + 64];
-                std::snprintf(line, sizeof(line), "%u. %s（%u 个信源，%s）", c.rank, c.title, c.sources, c.time);
+                std::snprintf(line, sizeof(line), "%u. %s（%u 個來源，%s）", c.rank, c.title, c.sources, c.time);
                 if (c.out.line(line)) ++c.out.entries;
             }
             c.title[0] = c.time[0] = 0;
@@ -175,11 +175,11 @@ struct DailyCollector {
         char line[kTitleBytes + 64];
         if (event == JsonScanner::Event::ObjectEnd || !c.chunk.take(event)) return;
         if (is(path, "report.date")) {
-            std::snprintf(line, sizeof(line), "AIHOT 日报 %s", value);
+            std::snprintf(line, sizeof(line), "AIHOT 日報 %s", value);
             c.out.line(line);
         } else if (is(path, "report.lead.title")) {
             clip(c.headline, sizeof(c.headline), value);
-            std::snprintf(line, sizeof(line), "头条：%s", c.headline);
+            std::snprintf(line, sizeof(line), "頭條：%s", c.headline);
             c.out.line(line);
         } else if (is(path, "report.lead.leadParagraph")) {
             char paragraph[kSummaryBytes];
@@ -196,7 +196,7 @@ struct DailyCollector {
         } else if (is(path, "report.flashes[].title") && c.flashes < kPerSection) {
             char title[kTitleBytes];
             clip(title, sizeof(title), value);
-            std::snprintf(line, sizeof(line), "【快讯】%s", title);
+            std::snprintf(line, sizeof(line), "【快訊】%s", title);
             if (c.out.line(line)) { ++c.flashes; ++c.out.entries; }
         }
     }

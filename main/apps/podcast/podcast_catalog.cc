@@ -214,7 +214,7 @@ unsigned theme_index() {
 
 const char *recommended_theme_name() {
     static constexpr const char *kThemes[]{
-        "访谈", "科技", "故事", "商业", "电影", "历史", "科学", "读书"
+        "訪談", "科技", "故事", "商業", "電影", "歷史", "科學", "讀書"
     };
     return kThemes[theme_index()];
 }

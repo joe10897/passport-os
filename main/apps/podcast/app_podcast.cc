@@ -278,7 +278,7 @@ void play(Session &v);
 bool fetch(Session &v, unsigned page = 1) {
     if (request) return false;
     if (!WifiManager::GetInstance().IsConnected()) {
-        v.message = "请先连接 Wi-Fi";
+        v.message = "請先連接 Wi-Fi";
         return false;
     }
     request = new (std::nothrow) Request;
@@ -301,10 +301,10 @@ bool fetch(Session &v, unsigned page = 1) {
     if (!request || xTaskCreate(fetch_task, "podcast_list", 6144, request, 4, nullptr) != pdPASS) {
         delete request;
         request = nullptr;
-        v.message = "内存不足，请重试";
+        v.message = "記憶體不足，請重試";
         return false;
     }
-    v.message = v.view == View::Episodes ? "正在获取单集" : "正在获取播客";
+    v.message = v.view == View::Episodes ? "正在取得單集" : "正在取得 Podcast";
     return true;
 }
 
@@ -361,11 +361,11 @@ bool finish_fetch(Session &v) {
     request = nullptr;
     if (done->cancel.load()) { delete done; return false; }
     if (v.view == View::Programs && !done->program) {
-        if (!done->ok || (!done->programs.count && v.programs.count)) v.message = v.programs.count ? "刷新失败 · 长按上键重试" : "节目获取失败，按确定重试";
+        if (!done->ok || (!done->programs.count && v.programs.count)) v.message = v.programs.count ? "更新失敗 · 長按上鍵重試" : "節目取得失敗，按確定重試";
         else {
             v.programs = done->programs;
             v.program = 0;
-            v.message = v.programs.count ? nullptr : "没有找到节目";
+            v.message = v.programs.count ? nullptr : "沒有找到節目";
         }
         delete done;
         if (!v.autoplay || !v.programs.count) { v.autoplay = false; return true; }
@@ -373,7 +373,7 @@ bool finish_fetch(Session &v) {
             const auto found = match_program(v.programs, v.query);
             if (found == v.programs.count) {
                 v.autoplay = false;
-                v.message = "未找到同名节目，请选择";
+                v.message = "找不到同名節目，請選擇";
                 return true;
             }
             v.program = found;
@@ -390,10 +390,10 @@ bool finish_fetch(Session &v) {
         v.page_data = done->result;
         v.selected = 0;
         v.message = nullptr;
-    } else if (fetched) v.message = "此页没有可显示的单集";
+    } else if (fetched) v.message = "此頁沒有可顯示的單集";
     else if (v.view == View::Episodes && v.page_data.count && page != v.page) {
-        v.message = page > v.page ? "翻页失败 · 长按下键重试" : "翻页失败 · 长按上键重试";
-    } else v.message = "列表获取失败，按确定重试";
+        v.message = page > v.page ? "翻頁失敗 · 長按下鍵重試" : "翻頁失敗 · 長按上鍵重試";
+    } else v.message = "列表取得失敗，按確定重試";
     delete done;
 
     unsigned bookmarked = v.page_data.count;
@@ -430,18 +430,18 @@ bool finish_fetch(Session &v) {
         return true;
     }
     v.autoplay = false;
-    if (fetched) v.message = "暂无可播放单集";
+    if (fetched) v.message = "暫無可播放單集";
     return true;
 }
 
 const char *status_text(RadioPlaybackState state) {
     switch (state) {
-        case RadioPlaybackState::Stopped: return "已暂停";
-        case RadioPlaybackState::Connecting: return "连接中";
-        case RadioPlaybackState::Buffering: return "缓冲中";
+        case RadioPlaybackState::Stopped: return "已暫停";
+        case RadioPlaybackState::Connecting: return "連線中";
+        case RadioPlaybackState::Buffering: return "緩衝中";
         case RadioPlaybackState::Playing: return "播放中";
-        case RadioPlaybackState::Reconnecting: return "重连中";
-        case RadioPlaybackState::Error: return "播放失败";
+        case RadioPlaybackState::Reconnecting: return "重連中";
+        case RadioPlaybackState::Error: return "播放失敗";
         case RadioPlaybackState::Finished: return "已播完";
     }
     return "";
@@ -460,15 +460,15 @@ uint32_t status_color(RadioPlaybackState state) {
 
 void format_plays(uint32_t plays, char *out, std::size_t capacity) {
     if (plays >= 100000000u) {
-        std::snprintf(out, capacity, "%lu.%lu亿次播放",
+        std::snprintf(out, capacity, "%lu.%lu億次播放",
                       static_cast<unsigned long>(plays / 100000000u),
                       static_cast<unsigned long>((plays / 10000000u) % 10u));
     } else if (plays >= 10000u) {
-        std::snprintf(out, capacity, "%lu万次播放", static_cast<unsigned long>(plays / 10000u));
+        std::snprintf(out, capacity, "%lu萬次播放", static_cast<unsigned long>(plays / 10000u));
     } else if (plays > 0u) {
         std::snprintf(out, capacity, "%lu次播放", static_cast<unsigned long>(plays));
     } else {
-        std::snprintf(out, capacity, "精选节目");
+        std::snprintf(out, capacity, "精選節目");
     }
 }
 
@@ -478,23 +478,23 @@ void format_episode_meta(const Episode &ep, bool resume, char *out, std::size_t 
         std::snprintf(dur, sizeof(dur), "%02u:%02u",
                       unsigned(ep.duration / 60), unsigned(ep.duration % 60));
     } else {
-        std::snprintf(dur, sizeof(dur), "%s", ep.paid ? "付费单集" : "免费单集");
+        std::snprintf(dur, sizeof(dur), "%s", ep.paid ? "付費單集" : "免費單集");
     }
-    const char *badge = (ep.duration && ep.paid) ? " · 需付费" : resume ? " · 继续收听" : "";
+    const char *badge = (ep.duration && ep.paid) ? " · 需付費" : resume ? " · 繼續收聽" : "";
     std::snprintf(out, capacity, "%s%s", dur, badge);
 }
 
 std::string feed_heading(const Session &v) {
     switch (v.feed) {
-        case Feed::Hot: return "热门播客";
-        case Feed::Recommended: return std::string("今日主题 · ") + recommended_theme_name();
-        case Feed::Business: return "商业资讯";
+        case Feed::Hot: return "熱門 Podcast";
+        case Feed::Recommended: return std::string("今日主題 · ") + recommended_theme_name();
+        case Feed::Business: return "商業資訊";
         case Feed::Story: return "故事人文";
-        case Feed::Crosstalk: return "相声评书";
-        case Feed::Resume: return "继续收听";
+        case Feed::Crosstalk: return "相聲評書";
+        case Feed::Resume: return "繼續收聽";
         case Feed::Search: return shown(v.query);
     }
-    return "播客";
+    return "Podcast";
 }
 
 void update_status_bar(bool force) {
@@ -609,12 +609,12 @@ void show_group(lv_obj_t *active) {
 void refresh() {
     if (!session) {
         show_group(list_group);
-        ui_pixel_label_set_text(list_heading, "播客");
+        ui_pixel_label_set_text(list_heading, "Podcast");
         ui_pixel_label_set_text(list_counter, "");
         for (std::size_t r = 0; r < kListSlots; ++r) set_visible(list_cards[r], false);
         set_visible(list_empty, true);
-        ui_pixel_label_set_text(list_empty, "内存不足，请退出重试");
-        set_footer("长按确定返回", "");
+        ui_pixel_label_set_text(list_empty, "記憶體不足，請離開重試");
+        set_footer("長按確定返回", "");
         return;
     }
     auto &v = *session;
@@ -635,31 +635,31 @@ void refresh() {
             lv_obj_invalidate(menu_hero);
         }
         if (has_resume) {
-            ui_pixel_label_set_text(menu_hero_tag, "继续");
+            ui_pixel_label_set_text(menu_hero_tag, "繼續");
             ui_pixel_text_color(menu_hero_tag, hero_active ? UI_ACCENT : UI_WARNING);
             ui_pixel_label_set_text(menu_hero_title, shown(v.recent.title).c_str());
             ui_pixel_text_color(menu_hero_title, hero_active ? UI_TEXT : UI_TEXT_DIM);
             char sub[40];
             if (v.recent.duration) {
-                std::snprintf(sub, sizeof(sub), "上次单集 %02u:%02u",
+                std::snprintf(sub, sizeof(sub), "上次單集 %02u:%02u",
                               unsigned(v.recent.duration / 60), unsigned(v.recent.duration % 60));
             } else {
-                std::snprintf(sub, sizeof(sub), "按确定继续上次收听");
+                std::snprintf(sub, sizeof(sub), "按確定繼續上次收聽");
             }
             ui_pixel_label_set_text(menu_hero_sub, sub);
         } else {
             ui_pixel_label_set_text(menu_hero_tag, "卡座");
             ui_pixel_text_color(menu_hero_tag, UI_ACCENT);
-            ui_pixel_label_set_text(menu_hero_title, "随身播客卡座");
+            ui_pixel_label_set_text(menu_hero_title, "隨身 Podcast 卡座");
             ui_pixel_text_color(menu_hero_title, UI_TEXT_DIM);
-            ui_pixel_label_set_text(menu_hero_sub, "选频道或双击小智点播");
+            ui_pixel_label_set_text(menu_hero_sub, "選頻道或雙擊小智點播");
         }
 
         static constexpr const char *kChannelTitles[kMenuChannels]{
-            "热门播客", "今日主题", "商业资讯", "故事人文", "相声评书",
+            "熱門 Podcast", "今日主題", "商業資訊", "故事人文", "相聲評書",
         };
         const char *const kChannelTags[kMenuChannels]{
-            "精选热榜", recommended_theme_name(), "财经洞察", "纪实叙事", "传统曲艺",
+            "精選熱榜", recommended_theme_name(), "財經洞察", "紀實敘事", "傳統曲藝",
         };
         for (std::size_t i = 0; i < kMenuChannels; ++i) {
             const unsigned focus_idx = has_resume ? static_cast<unsigned>(i + 1) : static_cast<unsigned>(i);
@@ -675,7 +675,7 @@ void refresh() {
             ui_pixel_label_set_text(menu_tags[i], kChannelTags[i]);
             ui_pixel_text_color(menu_tags[i], i == 1 ? (ui_theme_is_studio() ? UI_SECONDARY : UI_ACCENT) : UI_TEXT_DIM);
         }
-        set_footer("上下选择 · 确定打开", "双击小智点播 · 长按返回");
+        set_footer("上下選擇 · 確定開啟", "雙擊小智點播 · 長按返回");
         return;
     }
 
@@ -693,10 +693,10 @@ void refresh() {
             }
         } else {
             const std::string prog_title = v.program < v.programs.count
-                ? shown(v.programs.items[v.program].title) : std::string("播客");
+                ? shown(v.programs.items[v.program].title) : std::string("Podcast");
             ui_pixel_label_set_text(list_heading, prog_title.c_str());
             char cnt[24];
-            std::snprintf(cnt, sizeof(cnt), "第 %u 页", v.page);
+            std::snprintf(cnt, sizeof(cnt), "第 %u 頁", v.page);
             ui_pixel_label_set_text(list_counter, cnt);
         }
 
@@ -739,12 +739,12 @@ void refresh() {
         }
         set_visible(list_empty, visible == 0);
         if (visible == 0) {
-            ui_pixel_label_set_text(list_empty, v.message ? v.message : "暂无内容");
+            ui_pixel_label_set_text(list_empty, v.message ? v.message : "暫無內容");
         }
         if (is_programs) {
-            set_footer(v.message ? v.message : "上下选择 · 确定选期", "长按上刷新 · 长按确定返回");
+            set_footer(v.message ? v.message : "上下選擇 · 確定選集", "長按上更新 · 長按確定返回");
         } else {
-            set_footer(v.message ? v.message : "上下选期 · 长按上下翻页", "长按确定返回");
+            set_footer(v.message ? v.message : "上下選集 · 長按上下翻頁", "長按確定返回");
         }
         return;
     }
@@ -753,7 +753,7 @@ void refresh() {
     const auto playback = v.player_ready ? radio_player_episode() : EpisodePlayback{};
     const auto &ep = v.page_data.episodes[v.selected];
     const std::string prog_title = v.program < v.programs.count
-        ? shown(v.programs.items[v.program].title) : std::string("播客");
+        ? shown(v.programs.items[v.program].title) : std::string("Podcast");
     ui_pixel_label_set_text(player_program, prog_title.c_str());
     ui_pixel_label_set_text(player_title, shown(ep.title).c_str());
 
@@ -783,12 +783,12 @@ void refresh() {
 
     char sleep_note[40];
     const char *note = v.message ? v.message
-        : playback.state == RadioPlaybackState::Error ? "播放中断，按确定重试"
+        : playback.state == RadioPlaybackState::Error ? "播放中斷，按確定重試"
         : nullptr;
     uint32_t note_color = UI_WARNING;
     if (!note && v.stop_deadline) {
         const int64_t left = std::max<int64_t>(0, v.stop_deadline - esp_timer_get_time()) / 1000000;
-        std::snprintf(sleep_note, sizeof(sleep_note), "定时 %02u:%02u 后暂停",
+        std::snprintf(sleep_note, sizeof(sleep_note), "定時 %02u:%02u 後暫停",
                       unsigned(left / 60), unsigned(left % 60));
         note = sleep_note;
         note_color = UI_ACCENT;
@@ -828,24 +828,24 @@ void refresh() {
     }
     ui_pixel_label_set_text(player_time, time_buf);
     ui_pixel_label_set_text(player_quality, v.backup_active ? "32K" : "64K");
-    set_footer("确定播放/暂停 · 上下音量", "长按确定返回单集");
+    set_footer("確定播放/暫停 · 上下音量", "長按確定返回單集");
 }
 
 void play(Session &v) {
     const auto &ep = v.page_data.episodes[v.selected];
-    if (ep.paid || !*ep.url) { v.message = ep.paid ? "此单集需要付费" : "此单集暂无音频"; return; }
+    if (ep.paid || !*ep.url) { v.message = ep.paid ? "此單集需要付費" : "此單集暫無音訊"; return; }
     const bool online = WifiManager::GetInstance().IsConnected();
-    if (!online) { v.message = "请先连接 Wi-Fi"; return; }
+    if (!online) { v.message = "請先連接 Wi-Fi"; return; }
     if (!v.player_ready) {
         v.player_ready = radio_player_init(true);
-        if (!v.player_ready) { v.message = "音频启动失败，按确定重试"; return; }
+        if (!v.player_ready) { v.message = "音訊啟動失敗，按確定重試"; return; }
         v.online = false;
     }
     if (!v.online) {
         v.online = true;
         radio_player_set_network(true);
     }
-    if (!radio_player_wait_idle(0)) { v.message = "音频正在暂停，请稍后重试"; return; }
+    if (!radio_player_wait_idle(0)) { v.message = "音訊正在暫停，請稍後重試"; return; }
     constexpr uint32_t kRewindBytes = 16000;
     const bool resume_episode = !v.latest && v.bookmark.episode == ep.id;
     const uint32_t stored = resume_episode ? v.bookmark.offset : 0;
@@ -861,7 +861,7 @@ void play(Session &v) {
         Recent recent{v.programs.items[v.program].id, ep.id, v.page, ep.duration, {}};
         std::snprintf(recent.title, sizeof(recent.title), "%s", v.programs.items[v.program].title);
         save_recent(v, recent);
-    } else v.message = "音频启动失败，按确定重试";
+    } else v.message = "音訊啟動失敗，按確定重試";
 }
 
 void tick(lv_timer_t *t) {
@@ -884,7 +884,7 @@ void tick(lv_timer_t *t) {
         if (v.player_ready && radio_player_is_playing()) {
             radio_player_set_playing(false);
             if (v.started) save_progress(v, radio_player_episode());
-            v.message = "定时已到，已暂停";
+            v.message = "定時已到，已暫停";
             dirty = true;
         }
     }
@@ -907,7 +907,7 @@ void tick(lv_timer_t *t) {
             v.backup_active = true;
             v.initial_offset = 0;
             v.save_at = esp_timer_get_time();
-            v.message = "正在连接备用音源";
+            v.message = "正在連線備用音源";
             dirty = true;
         } else {
             if ((playback.state == RadioPlaybackState::Playing || playback.state == RadioPlaybackState::Error) &&
@@ -961,13 +961,13 @@ void build_ui() {
 
     lv_obj_t *top = ui_pixel_top_bar(screen);
     ui_pixel_wifi_bars_create(top, UI_STATUS_WIFI_X, 18, wifi_bars);
-    lv_obj_t *name = ui_pixel_label(top, "播客", &buddy_font_16, UI_TEXT);
+    lv_obj_t *name = ui_pixel_label(top, "Podcast", &buddy_font_16, UI_TEXT);
     lv_obj_align(name, LV_ALIGN_LEFT_MID, 42, 0);
     battery = ui_pixel_battery_create(top, UI_STATUS_BATTERY_X, 6, UI_TEXT, &lv_font_montserrat_14);
 
     // 1. Home menu group
     menu_group = make_group(screen);
-    make_label(menu_group, "随身听 · 喜马拉雅", 12, 32, 160, 20, UI_TEXT_DIM);
+    make_label(menu_group, "隨身聽 · 喜馬拉雅", 12, 32, 160, 20, UI_TEXT_DIM);
     menu_count_label = make_label(menu_group, "", 174, 34, 54, 18, UI_TEXT_DIM,
                                   &lv_font_montserrat_14, LV_TEXT_ALIGN_RIGHT);
     const bool studio = ui_theme_is_studio();
@@ -1267,9 +1267,9 @@ void on_key(uint8_t button, app_btn_event_t event, uint16_t) {
 
 extern const passport_app_t g_podcast_app = {
     .id = APP_ID_PODCAST,
-    .name = "播客",
+    .name = "Podcast",
     .en_name = "PODCAST",
-    .desc = "热门发现与断点续播",
+    .desc = "熱門推薦與斷點續播",
     .tag = "Wi-Fi",
     .theme_color = 0xC18DD9,
     .init = nullptr,

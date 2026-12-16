@@ -105,11 +105,11 @@ bool text_field(const cJSON *args,const char *key,bool required,char *out,size_t
     const bool city=!std::strcmp(key,"city"),list=!std::strcmp(key,"name"),station=!std::strcmp(key,"station");
     if (!value && !required) return true;
     if (!cJSON_IsString(value) || !value->valuestring[0]) {
-        *error=city?"请说出要播放的城市或省份":list?"请说出要播放的歌单名称":station?"电台名称必须是文字":"请说出要播放的歌名或歌手";
+        *error=city?"請說出要播放的城市或省份":list?"請說出要播放的歌單名稱":station?"電台名稱必須是文字":"請說出要播放的歌名或歌手";
         return false;
     }
     if (std::strlen(value->valuestring)>=capacity) {
-        *error=city?"城市名称太长":list?"歌单名称太长":station?"电台名称太长":"歌名或歌手太长";
+        *error=city?"城市名稱太長":list?"歌單名稱太長":station?"電台名稱太長":"歌名或歌手太長";
         return false;
     }
     std::strcpy(out,value->valuestring);
@@ -122,13 +122,13 @@ std::string search(const cJSON *args) {
     const char *error=nullptr;
     if (!text_field(args,"query",true,query,sizeof(query),&error)) return fail(error);
     std::unique_ptr<netease::Song[]> songs(new (std::nothrow) netease::Song[netease::kVoiceSearchResults]);
-    if (!songs) return fail("设备内存暂时不足，可直接用 self.music.play 的 source=search 播放");
+    if (!songs) return fail("裝置記憶體暫時不足，可直接用 self.music.play 的 source=search 播放");
     size_t count=0;
     switch (netease::voice_search(query,songs.get(),&count,8000)) {
         case netease::Result::Ok:case netease::Result::Api:break;  // Api: nothing matched
-        case netease::Result::NoMemory:return fail("设备内存暂时不足，可直接用 self.music.play 的 source=search 播放");
-        case netease::Result::Cancelled:return fail("搜索超时，可直接用 self.music.play 的 source=search 播放");
-        default:return fail("网络错误，搜索失败，请稍后再试");
+        case netease::Result::NoMemory:return fail("裝置記憶體暫時不足，可直接用 self.music.play 的 source=search 播放");
+        case netease::Result::Cancelled:return fail("搜尋逾時，可直接用 self.music.play 的 source=search 播放");
+        default:return fail("網路錯誤，搜尋失敗，請稍後再試");
     }
     Json value(cJSON_CreateObject(),cJSON_Delete);
     cJSON_AddStringToObject(value.get(),"query",query);
@@ -143,9 +143,9 @@ std::string search(const cJSON *args) {
     return reply(value.get(),false);
 }
 std::string shelf_query(const cJSON *args) {
-    if (!allowed_fields(args, {})) return fail("书架查询不接受额外参数");
+    if (!allowed_fields(args, {})) return fail("書架查詢不接受額外參數");
     std::unique_ptr<audiobook::ShelfItem[]> items(new (std::nothrow) audiobook::ShelfItem[audiobook::kShelfCapacity]);
-    if (!items) return fail("设备内存暂时不足，请稍后再试");
+    if (!items) return fail("裝置記憶體暫時不足，請稍後再試");
     const size_t count = audiobook::read_shelf_summary(items.get(), audiobook::kShelfCapacity);
     Json value(cJSON_CreateObject(), cJSON_Delete);
     cJSON_AddNumberToObject(value.get(), "count", static_cast<double>(count));
@@ -176,70 +176,70 @@ std::string call(const char *name,const cJSON *args,uint64_t token) {
     else if (!std::strcmp(name,"self.pomodoro.control")) request.action=Action::Pomodoro;
     else if (!std::strcmp(name,"self.music.play") || !std::strcmp(name,"self.radio.play") ||
              !std::strcmp(name,"self.podcast.play") || !std::strcmp(name,"self.audiobook.play")) request.action=Action::Handover;
-    else if (!std::strcmp(name,"self.music.search")) return cJSON_IsObject(args)?search(args):fail("请说出要搜索的歌名或歌手");
-    else if (!std::strcmp(name,"self.audiobook.shelf")) return cJSON_IsObject(args)?shelf_query(args):fail("请提供有效的书架查询参数");
+    else if (!std::strcmp(name,"self.music.search")) return cJSON_IsObject(args)?search(args):fail("請說出要搜尋的歌名或歌手");
+    else if (!std::strcmp(name,"self.audiobook.shelf")) return cJSON_IsObject(args)?shelf_query(args):fail("請提供有效的書架查詢參數");
     else return {};
-    if (!cJSON_IsObject(args)) return fail("请提供有效的设备控制参数");
+    if (!cJSON_IsObject(args)) return fail("請提供有效的裝置控制參數");
     request.token=token;
     if (request.action==Action::Volume || request.action==Action::Brightness) {
         if (request.action == Action::Volume) {
             const cJSON *target = cJSON_GetObjectItemCaseSensitive(args, "target");
             if (target) {
                 const char *kind = cJSON_GetStringValue(target);
-                if (!kind) return fail("请选择音量类型");
+                if (!kind) return fail("請選擇音量類型");
                 if (!std::strcmp(kind, "pomodoro")) request.action = Action::PomodoroVolume;
                 else if (!std::strcmp(kind, "reminder")) request.action = Action::ReminderVolume;
-                else if (std::strcmp(kind, "master")) return fail("请选择音量类型");
+                else if (std::strcmp(kind, "master")) return fail("請選擇音量類型");
             }
         }
         const cJSON *percent=cJSON_GetObjectItemCaseSensitive(args,"percent");
         const cJSON *delta=cJSON_GetObjectItemCaseSensitive(args,"delta");
-        if (bool(percent)==bool(delta)) return fail("请只指定一个绝对百分比或增减幅度");
+        if (bool(percent)==bool(delta)) return fail("請只指定一個絕對百分比或增減幅度");
         const cJSON *value=percent?percent:delta;
         if (!integer(value,delta?-100:request.action==Action::Brightness?10:0,100))
-            return fail("音量范围0到100，亮度范围10到100；增减幅度为整数百分比");
+            return fail("音量範圍 0 到 100，亮度範圍 10 到 100；增減幅度為整數百分比");
         request.value=value->valueint;request.relative=delta!=nullptr;
     } else if (request.action==Action::Settings) {
         if (!allowed_fields(args, {"theme", "screen_timeout_seconds", "key_sound"}))
-            return fail("存在不支持或重复的设置参数");
+            return fail("存在不支援或重複的設定參數");
         const cJSON *theme = cJSON_GetObjectItemCaseSensitive(args, "theme");
         const cJSON *timeout = cJSON_GetObjectItemCaseSensitive(args, "screen_timeout_seconds");
         const cJSON *key_sound = cJSON_GetObjectItemCaseSensitive(args, "key_sound");
-        if (!theme && !timeout && !key_sound) return fail("请指定要修改的主题、熄屏时间或按键音效");
+        if (!theme && !timeout && !key_sound) return fail("請指定要修改的主題、休眠時間或按鍵音效");
         if (theme) {
             if (!cJSON_IsString(theme) || !parse_theme(theme->valuestring, &request.theme))
-                return fail("不支持的主题，可选：经典绿、旅行仪器、像素白、霓虹黑、曜石工坊");
+                return fail("不支援的主題，可選：經典綠、旅行儀器、像素白、霓虹黑、曜石工坊");
             request.has_theme = true;
         }
         if (timeout) {
             if (!integer(timeout, 0, 300) || !valid_timeout(timeout->valueint))
-                return fail("熄屏时间仅支持 0（常亮）、15、30、60、120 或 300 秒");
+                return fail("自動休眠時間僅支援 0（常亮）、15、30、60、120 或 300 秒");
             request.timeout = static_cast<uint16_t>(timeout->valueint);
             request.has_timeout = true;
         }
         if (key_sound) {
-            if (!cJSON_IsBool(key_sound)) return fail("按键音效参数必须是 true 或 false");
+            if (!cJSON_IsBool(key_sound)) return fail("按鍵音效參數必須是 true 或 false");
             request.key_sound = cJSON_IsTrue(key_sound);
             request.has_key_sound = true;
         }
     } else if (request.action==Action::Profile) {
-        if (!allowed_fields(args, {"name", "signature"})) return fail("存在不支持或重复的资料参数");
+        if (!allowed_fields(args, {"name", "signature"})) return fail("存在不支援或重複的資料參數");
         const cJSON *pname = cJSON_GetObjectItemCaseSensitive(args, "name");
         const cJSON *sig = cJSON_GetObjectItemCaseSensitive(args, "signature");
-        if (!pname && !sig) return fail("请说明要修改的名字或个性签名");
+        if (!pname && !sig) return fail("請說明要修改的名字或個人簽名");
         if (pname) {
-            if (!cJSON_IsString(pname)) return fail("名字必须是文字");
-            if (has_control_chars(pname->valuestring)) return fail("名字不能包含换行或控制字符");
+            if (!cJSON_IsString(pname)) return fail("名字必須是文字");
+            if (has_control_chars(pname->valuestring)) return fail("名字不能包含換行或控制字元");
             if (std::strlen(pname->valuestring) >= sizeof(request.profile_name))
-                return fail("名字太长，最多约 9 个汉字或 31 个字母");
+                return fail("名字太長，最多約 9 個中文字或 31 個英文字母");
             std::strcpy(request.profile_name, pname->valuestring);
             request.has_name = true;
         }
         if (sig) {
-            if (!cJSON_IsString(sig)) return fail("个性签名必须是文字");
-            if (has_control_chars(sig->valuestring)) return fail("个性签名不能包含换行或控制字符");
+            if (!cJSON_IsString(sig)) return fail("個人簽名必須是文字");
+            if (has_control_chars(sig->valuestring)) return fail("個人簽名不能包含換行或控制字元");
             if (std::strlen(sig->valuestring) >= sizeof(request.profile_signature))
-                return fail("个性签名太长，最多约 31 个汉字或 95 个字母");
+                return fail("個人簽名太長，最多約 31 個中文字或 95 個英文字母");
             std::strcpy(request.profile_signature, sig->valuestring);
             request.has_signature = true;
         }
@@ -248,33 +248,33 @@ std::string call(const char *name,const cJSON *args,uint64_t token) {
         for (const cJSON *field=args->child;field;field=field->next) {
             const unsigned bit=field->string&&!std::strcmp(field->string,"action")?1:
                 field->string&&!std::strcmp(field->string,"phase")?2:0;
-            if (!bit || (fields&bit)) return fail("番茄钟只接受 action 和 phase，暂不支持自定义时长");
+            if (!bit || (fields&bit)) return fail("番茄鐘只接受 action 和 phase，暫不支援自訂時長");
             fields|=bit;
         }
         const auto *action=cJSON_GetObjectItemCaseSensitive(args,"action");
         const auto *phase=cJSON_GetObjectItemCaseSensitive(args,"phase");
-        if (!cJSON_IsString(action)) return fail("请指定查询、开始、暂停、继续或重置番茄钟");
+        if (!cJSON_IsString(action)) return fail("請指定查詢、開始、暫停、繼續或重置番茄鐘");
         unsigned index=0;
         while (index<5 && std::strcmp(action->valuestring,timer_actions[index])) ++index;
-        if (index==5) return fail("不支持的番茄钟操作");
+        if (index==5) return fail("不支援的番茄鐘操作");
         request.timer_action=static_cast<pomodoro_action_t>(index);
         if (phase) {
             if (request.timer_action!=POMODORO_START || !cJSON_IsString(phase))
-                return fail("仅开始计时时可以指定专注或休息类型");
+                return fail("僅開始計時時可以指定專注或休息類型");
             index=0;
             while (index<3 && std::strcmp(phase->valuestring,timer_phases[index])) ++index;
-            if (index==3) return fail("仅支持25分钟专注、5分钟短休息、15分钟长休息");
+            if (index==3) return fail("僅支援 25 分鐘專注、5 分鐘短休息、15 分鐘長休息");
             request.timer_phase=static_cast<uint8_t>(index);
         }
     } else if (request.action==Action::Open || request.action==Action::AppEnabled) {
         const auto *app=cJSON_GetObjectItemCaseSensitive(args,"app");
-        if (!cJSON_IsString(app)) return fail("请明确应用名称");
+        if (!cJSON_IsString(app)) return fail("請明確指定應用程式名稱");
         for (const auto &candidate:apps) if (!std::strcmp(app->valuestring,candidate.key)) request.app=candidate.id;
-        if (request.app==APP_ID_COUNT) return fail("设备没有这个应用，请选择内置应用");
+        if (request.app==APP_ID_COUNT) return fail("裝置沒有這個應用程式，請選擇內建應用");
         if (request.action==Action::AppEnabled) {
             const auto *enabled=cJSON_GetObjectItemCaseSensitive(args,"enabled");
-            if (!cJSON_IsBool(enabled)) return fail("请明确要启用还是禁用");
-            if (request.app==APP_ID_XIAOZHI) return fail("请在 Studio 中设置小智自己的开关");
+            if (!cJSON_IsBool(enabled)) return fail("請明確指定要啟用還是停用");
+            if (request.app==APP_ID_XIAOZHI) return fail("請在 Studio 中設定小智自己的開關");
             request.enabled=cJSON_IsTrue(enabled);
         }
     } else if (request.action==Action::Handover) {
@@ -283,58 +283,58 @@ std::string call(const char *name,const cJSON *args,uint64_t token) {
         const char *error=nullptr;
         const auto *stop=cJSON_GetObjectItemCaseSensitive(args,"stop_after_minutes");
         if (stop) {
-            if (!integer(stop,1,voice_intent::kMaxStopMinutes)) return fail("定时停止请用1到180分钟的整数");
+            if (!integer(stop,1,voice_intent::kMaxStopMinutes)) return fail("定時停止請用 1 到 180 分鐘的整數");
             media.stop_minutes=static_cast<uint16_t>(stop->valueint);
         }
         if (!std::strcmp(name,"self.radio.play")) {
             media.app=APP_ID_RADIO;media.source=Source::Radio;
             const auto *city = cJSON_GetObjectItemCaseSensitive(args, "city");
             const auto *station = cJSON_GetObjectItemCaseSensitive(args, "station");
-            if (!city && !station) return fail("请说出城市、省份或电台名称");
+            if (!city && !station) return fail("請說出城市、省份或電台名稱");
             if (city && !text_field(args,"city",true,media.name,sizeof(RadioLocation::city),&error)) return fail(error);
             if (!text_field(args,"station",!city,media.detail,sizeof(media.detail),&error)) return fail(error);
             if (city && !radio_catalog_known_place(media.name))
-                return fail("没有这个城市或省份的电台目录，请说中国的城市或省份名");
+                return fail("沒有這個城市或省份的電台目錄，請說城市或省份名稱");
             media.radio_station_only = !city;
         } else if (!std::strcmp(name,"self.podcast.play")) {
             const auto *source = cJSON_GetObjectItemCaseSensitive(args, "source");
             const auto *latest = cJSON_GetObjectItemCaseSensitive(args, "latest");
             const auto *query = cJSON_GetObjectItemCaseSensitive(args, "query");
             if (!cJSON_IsString(source) || (latest && !cJSON_IsBool(latest)))
-                return fail("请指定播客名称、热门或推荐");
+                return fail("請指定 Podcast 名稱、熱門或推薦");
             media.app = APP_ID_PODCAST;
             if (!std::strcmp(source->valuestring, "search")) media.source = Source::PodcastSearch;
             else if (!std::strcmp(source->valuestring, "hot")) media.source = Source::PodcastHot;
             else if (!std::strcmp(source->valuestring, "recommended")) media.source = Source::PodcastRecommended;
-            else return fail("不支持的播客来源");
+            else return fail("不支援的 Podcast 來源");
             if (media.source == Source::PodcastSearch) {
                 if (!text_field(args, "query", true, media.name, sizeof(media.name), &error)) return fail(error);
-            } else if (query) return fail("只有按名称搜索时需要播客名称");
+            } else if (query) return fail("只有按名稱搜尋時需要 Podcast 名稱");
             media.podcast_latest = cJSON_IsTrue(latest);
         } else if (!std::strcmp(name,"self.audiobook.play")) {
             const auto *source = cJSON_GetObjectItemCaseSensitive(args, "source");
             const auto *query = cJSON_GetObjectItemCaseSensitive(args, "query");
-            if (!cJSON_IsString(source)) return fail("请指定有声书书名、继续听书或热门有声书");
+            if (!cJSON_IsString(source)) return fail("請指定有聲書書名、繼續聽書或熱門有聲書");
             media.app = APP_ID_AUDIOBOOK;
             if (!std::strcmp(source->valuestring, "search")) media.source = Source::AudiobookSearch;
             else if (!std::strcmp(source->valuestring, "resume")) media.source = Source::AudiobookResume;
             else if (!std::strcmp(source->valuestring, "hot")) media.source = Source::AudiobookHot;
-            else return fail("不支持的听书来源");
+            else return fail("不支援的聽書來源");
             if (media.source == Source::AudiobookSearch) {
                 if (!text_field(args, "query", true, media.name, sizeof(media.name), &error)) return fail(error);
-            } else if (query) return fail("只有按书名搜索时需要有声书名称");
+            } else if (query) return fail("只有按書名搜尋時需要有聲書名稱");
         } else {
             media.app=APP_ID_NETEASE;
             const auto *source=cJSON_GetObjectItemCaseSensitive(args,"source");
             const auto *shuffle=cJSON_GetObjectItemCaseSensitive(args,"shuffle");
             const auto *song=cJSON_GetObjectItemCaseSensitive(args,"song_id");
-            if (!cJSON_IsString(source)) return fail("请指定搜索歌曲，或播放我喜欢的音乐、每日推荐、某个歌单");
+            if (!cJSON_IsString(source)) return fail("請指定搜尋歌曲，或播放我喜歡的音樂、每日推薦、某個歌單");
             if (!std::strcmp(source->valuestring,"search")) media.source=Source::Search;
             else if (!std::strcmp(source->valuestring,"favorites")) media.source=Source::Favorites;
             else if (!std::strcmp(source->valuestring,"daily")) media.source=Source::Daily;
             else if (!std::strcmp(source->valuestring,"playlist")) media.source=Source::Playlist;
-            else return fail("不支持的音乐来源");
-            if (shuffle && !cJSON_IsBool(shuffle)) return fail("随机播放参数必须是 true 或 false");
+            else return fail("不支援的音樂來源");
+            if (shuffle && !cJSON_IsBool(shuffle)) return fail("隨機播放參數必須是 true 或 false");
             media.shuffle=cJSON_IsTrue(shuffle);
             const bool search=media.source==Source::Search;
             if ((search && !text_field(args,"query",true,media.name,sizeof(media.name),&error)) ||
@@ -344,24 +344,24 @@ std::string call(const char *name,const cJSON *args,uint64_t token) {
                 // NetEase ids exceed int; JSON numbers stay exact below 2^53.
                 if (!search || !cJSON_IsNumber(song) || song->valuedouble<1 || song->valuedouble>9007199254740991.0 ||
                     song->valuedouble!=static_cast<double>(static_cast<uint64_t>(song->valuedouble)))
-                    return fail("song_id 只能配合搜索结果使用，且必须是搜索返回的编号");
+                    return fail("song_id 只能配合搜尋結果使用，且必須是搜尋傳回的編號");
                 media.song_id=static_cast<uint64_t>(song->valuedouble);
             }
         }
     }
     const Result result=execute(request);
     switch(result.error) {
-        case Error::Busy:return fail("设备正在处理其他请求，请稍后再试");
-        case Error::Inactive:return fail("小智已退出，未执行设备控制");
-        case Error::Storage:return fail("设置保存失败，未应用新值，请稍后重试");
-        case Error::Timeout:return fail("执行结果尚未确认，请查询设备状态后再决定是否重试");
-        case Error::Invalid:return fail("参数长度或格式不符合要求，请确认后重试");
-        case Error::Alarm:return fail("请先处理当前提醒，再打开其他应用");
-        case Error::UnknownApp:return fail("该应用不支持此操作");
-        case Error::AppDisabled:return fail("应用已禁用。请询问是否重新启用，再尝试打开");
-        case Error::AlreadyOpen:return fail("小智已经在运行，无需再次打开");
-        case Error::TimerConflict:return fail("番茄钟状态不支持此操作，请先查询状态；已暂停请继续，未开始或已结束请开始。不要自行重置已有计时");
-        case Error::TimerInvalid:return fail("无效的番茄钟操作");
+        case Error::Busy:return fail("裝置正在處理其他請求，請稍後再試");
+        case Error::Inactive:return fail("小智已離開，未執行裝置控制");
+        case Error::Storage:return fail("設定儲存失敗，未套用新值，請稍後重試");
+        case Error::Timeout:return fail("執行結果尚未確認，請查詢裝置狀態後再決定是否重試");
+        case Error::Invalid:return fail("參數長度或格式不符合要求，請確認後重試");
+        case Error::Alarm:return fail("請先處理目前的提醒，再開啟其他應用程式");
+        case Error::UnknownApp:return fail("此應用程式不支援這個操作");
+        case Error::AppDisabled:return fail("應用程式已停用。請詢問是否重新啟用，再嘗試開啟");
+        case Error::AlreadyOpen:return fail("小智已經在執行，無需再次開啟");
+        case Error::TimerConflict:return fail("番茄鐘狀態不支援此操作，請先查詢狀態；已暫停請繼續，未開始或已結束請開始。不要自行重置現有計時");
+        case Error::TimerInvalid:return fail("無效的番茄鐘操作");
         case Error::None:break;
     }
     Json value(cJSON_CreateObject(),cJSON_Delete);

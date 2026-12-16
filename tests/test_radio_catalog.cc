@@ -89,7 +89,7 @@ int main(int argc,char **argv) {
     auto n=radio_catalog_discover_location(preferred,stations,8,&location,cancel);
     assert(n==8&&ip_requests==0&&queries.size()==2);
     assert(!std::strcmp(stations[0].name,"珠海交通875")&&stations[0].frequency_decihz==875);
-    assert(std::strstr(stations[0].description,"当地")&&std::strstr(stations[2].description,"省内"));unique(stations,n);
+    assert(std::strstr(stations[0].description,"當地")&&std::strstr(stations[2].description,"省內"));unique(stations,n);
 
     // Voice handover stops after finding its target; browsing still tops up.
     // A missing named station must keep looking in the province directory.
@@ -110,7 +110,7 @@ int main(int argc,char **argv) {
     reset();
     station_search_fixture="["+station("经济之声北京","http://search/economy")+"]";
     n=radio_catalog_search_station("经济之声",stations,8,&location,cancel);
-    assert(n==1&&!std::strcmp(stations[0].name,"经济之声北京")&&std::strstr(stations[0].description,"名称搜索"));
+    assert(n==1&&!std::strcmp(stations[0].name,"经济之声北京")&&std::strstr(stations[0].description,"名稱搜尋"));
 
     reset();
     city_fixture="["+station("一台","http://unique/live")+"]";
